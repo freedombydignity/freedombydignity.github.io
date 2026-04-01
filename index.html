@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freedom — by Dignity</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1A6B3C;--gl:#2E9E5B;--g2:#0D4A28;--gold:#F0A500;--goldl:#FFD166;--earth:#2C1A00;--cream:#FDF8F2;--white:#fff;--g100:#EEF7F2;--g200:#D8EEE3;--gray:#9E9B92;--gray2:#5C5A54;--red:#E84040;--blue:#4F8EF7;--purple:#7C3AED;--sh:0 2px 14px rgba(0,0,0,.09);--shl:0 6px 28px rgba(0,0,0,.15);}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0a;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;}
+.wrap{display:flex;align-items:center;justify-content:center;width:100vw;height:100vh;}
+.phone{width:375px;height:720px;background:var(--cream);border-radius:40px;overflow:hidden;position:relative;box-shadow:0 28px 72px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);transform-origin:center center;}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden;background:var(--cream);}
+.screen.active{display:flex;}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:10px 18px 4px;font-size:10px;font-weight:700;flex-shrink:0;position:relative;z-index:5;}
+.sb.lt{color:#fff;}.sb.dk{color:var(--earth);}
+/* SPLASH */
+#splash{background:var(--g);align-items:center;justify-content:center;}
+.sbg{position:absolute;inset:0;background:radial-gradient(ellipse at 28% 35%,#2E9E5B66 0%,transparent 55%),radial-gradient(ellipse at 78% 72%,#F0A50028 0%,transparent 48%);}
+.sin{position:relative;text-align:center;animation:fadeUp .6s ease both;}
+.lm{width:76px;height:76px;background:var(--gold);border-radius:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--g);box-shadow:0 10px 28px rgba(240,165,0,.42);}
+.lt2{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;color:#fff;letter-spacing:-1.5px;}
+.ls{font-size:10px;color:rgba(255,255,255,.45);letter-spacing:3px;text-transform:uppercase;margin-top:3px;}
+.stag{position:relative;font-size:13px;color:rgba(255,255,255,.72);text-align:center;margin-top:18px;line-height:1.65;padding:0 36px;animation:fadeUp .6s .15s ease both;}
+.sbtn{position:relative;margin-top:22px;background:var(--gold);color:var(--earth);border:none;border-radius:18px;padding:15px 52px;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;animation:fadeUp .6s .3s ease both;transition:transform .15s,box-shadow .15s;}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(240,165,0,.42);}
+.demo-btn{position:relative;margin-top:10px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:11px 36px;font-family:'Syne',sans-serif;font-size:13px;font-weight:600;cursor:pointer;animation:fadeUp .6s .4s ease both;transition:all .15s;}
+.demo-btn:hover{background:rgba(255,255,255,.2);}
+.sf{position:relative;margin-top:12px;font-size:10px;color:rgba(255,255,255,.32);animation:fadeUp .6s .5s ease both;}
+.ai-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:100px;padding:4px 12px;font-size:9px;color:rgba(255,255,255,.6);font-weight:600;margin-top:10px;animation:fadeUp .6s .55s ease both;}
+/* HOW IT WORKS */
+#howto{background:var(--cream);}
+.ht-head{background:var(--g);padding:0 18px 16px;border-radius:0 0 26px 26px;flex-shrink:0;}
+.ht-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff;margin-bottom:3px;}
+.ht-sub{font-size:11px;color:rgba(255,255,255,.6);}
+.ht-body{flex:1;overflow-y:auto;padding:20px 18px;-ms-overflow-style:none;scrollbar-width:none;}
+.ht-body::-webkit-scrollbar{display:none;}
+.ht-step{display:flex;gap:16px;margin-bottom:24px;align-items:flex-start;}
+.ht-num{width:48px;height:48px;border-radius:16px;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.ht-text h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--earth);margin-bottom:4px;}
+.ht-text p{font-size:12px;color:var(--gray);line-height:1.55;}
+.wa-preview{background:#E7FEDB;border-radius:14px;padding:12px 14px;margin-bottom:20px;border:1px solid #C3F0B0;}
+.wa-header{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.wa-dot{width:32px;height:32px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.wa-name{font-size:12px;font-weight:700;color:var(--earth);}
+.wa-msg{font-size:11px;color:var(--gray2);line-height:1.55;background:white;border-radius:10px;padding:10px 12px;}
+.ussd-note{background:var(--g100);border-radius:12px;padding:12px 14px;text-align:center;margin-bottom:16px;}
+.ussd-code{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--g);}
+.ussd-sub{font-size:10px;color:var(--gray);margin-top:2px;}
+/* METRICS */
+#metrics{background:var(--cream);}
+.met-head{background:linear-gradient(135deg,var(--earth),#4A2C00);padding:0 18px 16px;border-radius:0 0 26px 26px;flex-shrink:0;}
+.met-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:white;margin-bottom:2px;}
+.met-sub{font-size:11px;color:rgba(255,255,255,.5);}
+.met-body{flex:1;overflow-y:auto;padding:16px 18px 80px;-ms-overflow-style:none;scrollbar-width:none;}
+.met-body::-webkit-scrollbar{display:none;}
+.big-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.big-stat{background:white;border-radius:16px;padding:16px;box-shadow:var(--sh);text-align:center;}
+.big-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:4px;}
+.big-lbl{font-size:10px;color:var(--gray);font-weight:600;}
+.big-sub{font-size:9px;color:var(--gray);margin-top:2px;}
+.progress-row{margin-bottom:12px;}
+.pr-label{display:flex;justify-content:space-between;margin-bottom:5px;}
+.pr-name{font-size:11px;font-weight:600;color:var(--earth);}
+.pr-val{font-size:11px;color:var(--gray);}
+.pr-bar{height:6px;background:var(--g200);border-radius:3px;overflow:hidden;}
+.pr-fill{height:100%;border-radius:3px;background:var(--g);}
+/* ONBOARDING */
+#onboard{background:var(--cream);}
+.obh{background:var(--g);padding:0 18px 14px;border-radius:0 0 26px 26px;flex-shrink:0;}
+.obt{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:2px;}
+.obs{font-size:11px;color:rgba(255,255,255,.6);}
+.obb{flex:1;overflow-y:auto;padding:12px 16px 0;-ms-overflow-style:none;scrollbar-width:none;}
+.obb::-webkit-scrollbar{display:none;}
+.rc{background:var(--white);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;border:2px solid transparent;transition:all .16s;box-shadow:var(--sh);margin-bottom:8px;}
+.rc:hover,.rc.sel{border-color:var(--gold);background:#FFFBF0;}
+.rci{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.rci.g{background:#E8F5EE;}.rci.gd{background:#FFF8E6;}.rci.b{background:#EEF0FF;}
+.rci2{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--earth);}
+.rci3{font-size:10px;color:var(--gray);margin-top:1px;line-height:1.4;}
+.rck{margin-left:auto;width:20px;height:20px;border:2px solid var(--g200);border-radius:50%;flex-shrink:0;transition:all .16s;display:flex;align-items:center;justify-content:center;}
+.rc.sel .rck{background:var(--gold);border-color:var(--gold);}
+.rc.sel .rck::after{content:'✓';color:white;font-size:11px;font-weight:700;}
+.lbl{font-size:10px;font-weight:700;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;}
+.lh{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+.sa2{font-size:11px;color:var(--g);font-weight:700;cursor:pointer;padding:3px 9px;background:var(--g100);border-radius:8px;white-space:nowrap;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.chip{padding:5px 12px;border-radius:100px;background:var(--white);border:1.5px solid var(--g200);font-size:11px;color:var(--gray2);cursor:pointer;transition:all .16s;}
+.chip.on{background:var(--g);color:white;border-color:var(--g);}
+/* country single-select */
+.country-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.cc{padding:5px 12px;border-radius:100px;background:var(--white);border:1.5px solid var(--g200);font-size:11px;color:var(--gray2);cursor:pointer;transition:all .16s;}
+.cc.on{background:var(--earth);color:white;border-color:var(--earth);}
+.cc.cs{background:var(--g100);color:var(--gray);border-color:var(--g200);opacity:.6;}
+.coming-soon-badge{font-size:8px;background:var(--gold);color:var(--earth);padding:1px 5px;border-radius:100px;font-weight:700;margin-left:3px;vertical-align:middle;}
+.obf{padding:10px 16px 14px;background:var(--cream);flex-shrink:0;}
+.cta{width:100%;background:var(--g);color:white;border:none;border-radius:14px;padding:14px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .16s;}
+.cta:hover{background:var(--gl);}
+.cta.gold{background:var(--gold);color:var(--earth);}
+.obn{text-align:center;font-size:10px;color:var(--gray);margin-top:7px;}
+/* PROVIDER ONBOARDING */
+#prov-onboard{background:var(--cream);}
+.po-head{background:var(--earth);padding:0 18px 14px;border-radius:0 0 26px 26px;flex-shrink:0;}
+.po-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:white;margin-bottom:2px;}
+.po-sub{font-size:11px;color:rgba(255,255,255,.55);}
+.po-body{flex:1;overflow-y:auto;padding:14px 16px 0;-ms-overflow-style:none;scrollbar-width:none;}
+.po-body::-webkit-scrollbar{display:none;}
+.step-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;margin-top:4px;}
+.step-num{width:26px;height:26px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:var(--earth);flex-shrink:0;}
+.step-label{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--earth);}
+.skill-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.skill-chip{padding:6px 12px;border-radius:100px;background:var(--white);border:1.5px solid var(--g200);font-size:11px;color:var(--gray2);cursor:pointer;transition:all .16s;}
+.skill-chip.on{background:var(--g);color:white;border-color:var(--g);}
+.assoc-card{background:var(--white);border-radius:13px;padding:11px 13px;display:flex;align-items:center;gap:11px;box-shadow:var(--sh);margin-bottom:7px;cursor:pointer;border:2px solid transparent;transition:all .16s;}
+.assoc-card:hover{border-color:var(--gold);}
+.assoc-icon{width:36px;height:36px;border-radius:10px;background:#FFF8E6;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.assoc-name{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--earth);}
+.assoc-members{font-size:9px;color:var(--gray);margin-top:1px;}
+.verify-row{background:var(--white);border-radius:13px;padding:10px 13px;display:flex;align-items:center;gap:11px;box-shadow:var(--sh);margin-bottom:7px;}
+.vicon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.vicon.done{background:#E8F5EE;}.vicon.pend{background:#FFF8E6;}
+.vtext{font-size:11px;font-weight:600;color:var(--earth);}
+.vsub{font-size:9px;color:var(--gray);margin-top:1px;}
+.vstatus{margin-left:auto;font-size:9px;font-weight:700;padding:3px 7px;border-radius:100px;}
+.vstatus.done{background:#E8F5EE;color:var(--g);}.vstatus.pend{background:#FFF8E6;color:var(--gold);}
+/* HOME */
+#home{background:var(--cream);}
+.hh{background:var(--g);padding:0 18px 12px;border-radius:0 0 24px 24px;flex-shrink:0;}
+.hr{display:flex;justify-content:space-between;align-items:flex-start;}
+.gr{font-size:11px;color:rgba(255,255,255,.6);}
+.un{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:#fff;}
+.nb{width:34px;height:34px;background:rgba(255,255,255,.15);border:none;border-radius:10px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;transition:background .18s;}
+.nb:hover{background:rgba(255,255,255,.25);}
+.nd{position:absolute;top:6px;right:6px;width:6px;height:6px;background:var(--gold);border-radius:50%;}
+.wpill{margin-top:9px;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:1px solid rgba(255,255,255,.15);transition:background .18s;}
+.wpill:hover{background:rgba(255,255,255,.2);}
+.wl{font-size:9px;color:rgba(255,255,255,.55);margin-bottom:1px;}
+.wa{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:#fff;}
+.wg{font-size:9px;color:var(--goldl);}
+.founder-msg{margin:9px 16px 0;background:linear-gradient(135deg,var(--earth),#4A2C00);border-radius:13px;padding:10px 13px;display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.fm-avatar{width:30px;height:30px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:12px;font-weight:800;color:var(--earth);flex-shrink:0;}
+.fm-text{font-size:10px;color:rgba(255,255,255,.85);line-height:1.45;}
+.fm-name{font-size:8px;color:var(--goldl);margin-top:2px;font-weight:600;}
+.mode-switch{margin:8px 16px 0;display:flex;gap:6px;flex-shrink:0;}
+.ms-btn{flex:1;padding:8px;border-radius:11px;border:1.5px solid var(--g200);background:var(--white);font-family:'Syne',sans-serif;font-size:10px;font-weight:700;cursor:pointer;transition:all .16s;color:var(--gray2);}
+.ms-btn.active{background:var(--g);color:white;border-color:var(--g);}
+.vb{margin:8px 16px 7px;background:var(--white);border-radius:13px;padding:10px 13px;display:flex;align-items:center;gap:9px;box-shadow:var(--sh);cursor:pointer;border:2px solid transparent;transition:all .16s;flex-shrink:0;}
+.vb:hover{border-color:var(--gold);}
+.mic{width:35px;height:35px;background:var(--g);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;transition:background .16s;}
+.vb:hover .mic{background:var(--gold);}
+.vp{font-size:11px;color:var(--gray);font-style:italic;}
+.vat{font-size:11px;color:var(--earth);font-weight:500;display:none;}
+.hs{flex:1;overflow-y:auto;padding:0 16px 72px;-ms-overflow-style:none;scrollbar-width:none;}
+.hs::-webkit-scrollbar{display:none;}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.st{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--earth);}
+.sea{font-size:11px;color:var(--g);font-weight:600;cursor:pointer;}
+/* 3-col 4-row grid + More */
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px;}
+.ci{background:var(--white);border-radius:12px;padding:11px 5px;text-align:center;cursor:pointer;box-shadow:var(--sh);transition:all .16s;border:2px solid transparent;}
+.ci:hover{border-color:var(--gold);transform:translateY(-2px);}
+.ci.more-box{background:linear-gradient(135deg,var(--g),var(--g2));}
+.ci.more-box .ce{color:white;}
+.ci.more-box .cn{color:rgba(255,255,255,.8);}
+.ce{font-size:18px;margin-bottom:3px;}
+.cn{font-size:9px;font-weight:700;color:var(--gray2);}
+.bc{background:linear-gradient(135deg,var(--g),var(--g2));border-radius:15px;padding:11px 13px;cursor:pointer;transition:all .16s;box-shadow:var(--sh);margin-bottom:9px;}
+.bc:hover{transform:translateY(-2px);}
+.bct{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:#fff;margin-bottom:6px;}
+.bis{display:flex;gap:5px;flex-wrap:wrap;}
+.bi{background:rgba(255,255,255,.15);border-radius:7px;padding:3px 8px;font-size:10px;color:rgba(255,255,255,.9);}
+.bcta{margin-top:8px;background:var(--gold);color:var(--earth);border:none;border-radius:8px;padding:6px 12px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;cursor:pointer;float:right;}
+.rc2{background:var(--white);border-radius:13px;padding:10px 12px;display:flex;align-items:center;gap:10px;margin-bottom:7px;box-shadow:var(--sh);cursor:pointer;transition:all .16s;}
+.rc2:hover{transform:translateX(3px);}
+.av{width:38px;height:38px;border-radius:11px;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;font-weight:700;color:white;font-family:'Syne',sans-serif;}
+.pi2{font-size:12px;font-weight:600;color:var(--earth);}
+.pi3{font-size:10px;color:var(--gray);margin-top:1px;}
+.rb{margin-left:auto;background:#FFF8E6;border-radius:7px;padding:3px 6px;text-align:center;flex-shrink:0;}
+.rn{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--gold);}
+.rs{font-size:7px;}
+/* SERVICES SCREEN */
+#services-screen{background:var(--cream);}
+.svc-head{background:var(--g);padding:0 18px 14px;border-radius:0 0 24px 24px;flex-shrink:0;}
+.svc-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:white;margin-bottom:2px;}
+.svc-sub{font-size:11px;color:rgba(255,255,255,.6);}
+.svc-search{margin:0 16px 0;padding:10px 14px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:11px;font-size:12px;color:white;outline:none;width:calc(100% - 32px);margin-top:10px;}
+.svc-search::placeholder{color:rgba(255,255,255,.5);}
+.svc-body{flex:1;overflow-y:auto;padding:14px 16px 72px;-ms-overflow-style:none;scrollbar-width:none;}
+.svc-body::-webkit-scrollbar{display:none;}
+.svc-cat-label{font-size:10px;font-weight:700;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;margin-top:12px;}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px;}
+.svc-item{background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:var(--sh);transition:all .16s;border:2px solid transparent;}
+.svc-item:hover{border-color:var(--gold);transform:translateY(-2px);}
+.svc-item.pop{border-color:var(--g);background:var(--g100);}
+.svc-emoji{font-size:20px;margin-bottom:4px;}
+.svc-name{font-size:9px;font-weight:700;color:var(--gray2);}
+.pop-tag{font-size:7px;background:var(--g);color:white;padding:1px 5px;border-radius:100px;display:block;margin:2px auto 0;width:fit-content;}
+/* MAP MATCHING */
+#matching{background:#e4ddd4;}
+.mbg{position:absolute;inset:0;transition:all .4s ease;background:repeating-linear-gradient(0deg,transparent,transparent 49px,rgba(255,255,255,.55) 49px,rgba(255,255,255,.55) 51px),repeating-linear-gradient(90deg,transparent,transparent 49px,rgba(255,255,255,.55) 49px,rgba(255,255,255,.55) 51px),linear-gradient(148deg,#ddd4c6,#e4ddd4 55%,#d6ccbf);}
+.mb{position:absolute;border-radius:5px;background:rgba(172,162,148,.38);transition:all .4s ease;}
+.ring{position:absolute;border-radius:50%;border:1.5px dashed rgba(26,107,60,.2);transform:translate(-50%,-50%);transition:all .4s ease;}
+.mt{position:absolute;top:0;left:0;right:0;z-index:20;background:linear-gradient(to bottom,rgba(26,107,60,1) 0%,rgba(26,107,60,.96) 68%,transparent 100%);padding:0 16px 14px;pointer-events:none;}
+.mt *{pointer-events:all;}
+.rp{background:rgba(255,255,255,.14);border-radius:11px;padding:9px 12px;border:1px solid rgba(255,255,255,.2);margin-top:4px;}
+.rpl{font-size:9px;color:rgba(255,255,255,.52);margin-bottom:2px;}
+.rpt{font-size:12px;color:#fff;font-weight:500;}
+.air{display:flex;align-items:center;gap:5px;margin-top:7px;}
+.aid{width:5px;height:5px;background:var(--gold);border-radius:50%;animation:pulse 1s infinite;}
+.aid:nth-child(2){animation-delay:.2s;}.aid:nth-child(3){animation-delay:.4s;}
+.ail{font-size:10px;color:rgba(255,255,255,.7);}
+.priv-toggle{display:flex;align-items:center;gap:6px;margin-top:8px;}
+.priv-pill{display:flex;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:3px;}
+.priv-opt{padding:4px 10px;border-radius:100px;font-size:9px;font-weight:700;cursor:pointer;transition:all .16s;color:rgba(255,255,255,.55);}
+.priv-opt.on{background:rgba(255,255,255,.25);color:white;}
+.priv-lbl{font-size:9px;color:rgba(255,255,255,.5);}
+.pin{position:absolute;transform:translate(-50%,-100%);cursor:pointer;z-index:15;transition:all .4s ease;}
+.pin:hover{transform:translate(-50%,-100%) scale(1.12);}
+.pb{background:white;border-radius:10px;padding:4px 9px;display:flex;align-items:center;gap:4px;box-shadow:0 3px 10px rgba(0,0,0,.18);font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:var(--earth);border:2px solid transparent;white-space:nowrap;}
+.pin.tp .pb{border-color:var(--gold);background:#FFFDF5;}
+.pin.rs .pb{border-color:var(--g);}
+.pt{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid white;margin:0 auto;}
+.pin.tp .pt{border-top-color:#FFFDF5;}
+.yp{position:absolute;transform:translate(-50%,-50%);z-index:16;transition:all .4s ease;}
+.yd{width:16px;height:16px;background:var(--g);border-radius:50%;border:3px solid white;box-shadow:0 2px 8px rgba(26,107,60,.5);animation:ping 2s infinite;}
+.yl{position:absolute;top:-20px;left:50%;transform:translateX(-50%);background:var(--g);color:white;font-size:8px;font-weight:700;padding:2px 6px;border-radius:100px;white-space:nowrap;}
+@keyframes ping{0%,100%{box-shadow:0 2px 8px rgba(26,107,60,.5);}50%{box-shadow:0 2px 8px rgba(26,107,60,.5),0 0 0 9px rgba(26,107,60,.14);}}
+.bsh{position:absolute;bottom:58px;left:0;right:0;z-index:20;padding:0 12px;}
+.bshi{background:white;border-radius:20px;box-shadow:0 -4px 28px rgba(0,0,0,.1);overflow:hidden;}
+.bshh{width:32px;height:3px;background:var(--g200);border-radius:100px;margin:8px auto 0;}
+.bsht{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--gray);padding:5px 14px 4px;display:flex;justify-content:space-between;}
+.prr{display:flex;align-items:center;gap:9px;padding:7px 14px;border-top:1px solid var(--g100);cursor:pointer;transition:background .14s;}
+.prr:hover{background:#FFFBF0;}
+.prr.tp{background:#FFFDF5;border-left:3px solid var(--gold);}
+.pra{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;font-family:'Syne',sans-serif;flex-shrink:0;}
+.prn{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--earth);}
+.prd{font-size:9px;color:var(--gray);margin-top:1px;}
+.prrt{margin-left:auto;text-align:right;flex-shrink:0;}
+.prr2{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--gold);}
+.prdist{font-size:9px;color:var(--gray);margin-top:1px;}
+.prbk{background:var(--g);color:white;border:none;border-radius:8px;padding:5px 10px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;cursor:pointer;margin-top:2px;}
+.prbk.gd{background:var(--gold);color:var(--earth);}
+/* provider detail popup */
+.pdp{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.5);display:none;align-items:flex-end;}
+.pdp.show{display:flex;}
+.pdc{background:white;border-radius:24px 24px 0 0;width:100%;padding:16px;animation:slideUp .28s ease;}
+.pdh{display:flex;gap:12px;align-items:center;margin-bottom:10px;}
+.pda{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:white;font-family:'Syne',sans-serif;}
+.pdn{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--earth);}
+.pdsk{font-size:11px;color:var(--gray);margin-top:2px;}
+.multi-skill{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px;}
+.ms-tag{background:var(--g100);border-radius:8px;padding:3px 9px;font-size:10px;color:var(--g);font-weight:700;}
+.pdst{display:flex;gap:7px;margin-bottom:9px;}
+.sb2{flex:1;background:var(--g100);border-radius:10px;padding:8px;text-align:center;}
+.sv2{font-family:'Syne',sans-serif;font-size:12px;font-weight:800;color:var(--earth);}
+.sl2{font-size:9px;color:var(--gray);margin-top:1px;font-weight:600;}
+.assoc-badge{display:flex;align-items:center;gap:6px;background:#FFF8E6;border-radius:10px;padding:7px 11px;margin-bottom:9px;}
+.cancel-note{font-size:9px;color:var(--gray);background:var(--g100);padding:5px 10px;border-radius:8px;margin-bottom:9px;}
+.slots{display:flex;gap:5px;margin-bottom:9px;flex-wrap:wrap;}
+.slot{padding:5px 9px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;transition:all .14s;}
+.slot.av{background:#E8F5EE;color:var(--g);}
+.slot.bz{background:var(--g100);color:var(--gray);text-decoration:line-through;}
+.slot.sel{background:var(--g);color:white;}
+.pdbt{display:flex;gap:9px;}
+.pdbk{flex:2;background:var(--g);color:white;border:none;border-radius:12px;padding:12px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;}
+.pdcl{flex:1;background:var(--g100);color:var(--earth);border:none;border-radius:12px;padding:12px;font-size:12px;cursor:pointer;font-weight:600;}
+/* BOOKING */
+#booking{background:var(--cream);}
+.bkh{background:linear-gradient(135deg,var(--g),var(--g2));padding:0 18px 14px;border-radius:0 0 24px 24px;flex-shrink:0;}
+.bkt{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:white;margin-top:8px;}
+.bks{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px;}
+.bkb{flex:1;overflow-y:auto;padding:12px 16px 0;-ms-overflow-style:none;scrollbar-width:none;}
+.bkb::-webkit-scrollbar{display:none;}
+.sc{background:white;border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:var(--sh);}
+.sct{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--earth);margin-bottom:10px;}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--g100);}
+.sr:last-child{border-bottom:none;}
+.sk{font-size:11px;color:var(--gray);}
+.sv{font-size:11px;font-weight:600;color:var(--earth);}
+.sv.g{color:var(--g);}
+.pb2{background:var(--g);border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.pl{font-size:10px;color:rgba(255,255,255,.6);}
+.pa{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:white;}
+.pn{font-size:9px;color:rgba(255,255,255,.4);margin-top:1px;}
+.eb{background:rgba(255,255,255,.15);border-radius:10px;padding:8px 11px;text-align:right;}
+.el{font-size:8px;color:rgba(255,255,255,.5);}
+.ev2{font-size:11px;font-weight:700;color:var(--goldl);}
+.policy-box{background:white;border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--sh);}
+.policy-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;}
+.policy-row:last-child{margin-bottom:0;}
+.policy-icon{font-size:13px;flex-shrink:0;margin-top:1px;}
+.policy-text{font-size:10px;color:var(--gray2);line-height:1.5;}
+.policy-title{font-size:10px;font-weight:700;color:var(--earth);margin-bottom:1px;}
+.bkf{padding:10px 16px 16px;background:var(--cream);flex-shrink:0;}
+.ct2{width:100%;border:none;border-radius:13px;padding:13px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .16s;}
+/* PROVIDER DASH */
+#provider{background:var(--cream);}
+.pvh{background:var(--earth);padding:0 18px 13px;border-radius:0 0 24px 24px;flex-shrink:0;}
+.mode-tog{display:flex;background:rgba(255,255,255,.1);border-radius:10px;padding:3px;margin-bottom:10px;}
+.mta{flex:1;text-align:center;padding:7px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;color:rgba(255,255,255,.4);transition:all .16s;}
+.mta.on{background:var(--gold);color:var(--earth);}
+.on-tog{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.08);border-radius:13px;padding:10px 13px;border:1px solid rgba(255,255,255,.12);margin-bottom:9px;}
+.otl{font-size:12px;color:white;font-weight:600;}
+.ots{font-size:9px;color:rgba(255,255,255,.4);margin-top:1px;}
+.ts{width:42px;height:22px;background:var(--g);border-radius:100px;position:relative;cursor:pointer;}
+.tk{position:absolute;top:2px;right:2px;width:18px;height:18px;background:white;border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,.2);}
+.earn-row{display:flex;gap:7px;}
+.ec{flex:1;background:rgba(255,255,255,.08);border-radius:10px;padding:9px 6px;text-align:center;border:1px solid rgba(255,255,255,.1);}
+.eev{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--gold);}
+.eel{font-size:8px;color:rgba(255,255,255,.4);margin-top:1px;}
+.pvb{flex:1;overflow-y:auto;padding:11px 16px 72px;-ms-overflow-style:none;scrollbar-width:none;}
+.pvb::-webkit-scrollbar{display:none;}
+.earn-chart{background:white;border-radius:13px;padding:11px;box-shadow:var(--sh);margin-bottom:9px;}
+.ec-title{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--earth);margin-bottom:7px;}
+.ec-bars{display:flex;align-items:flex-end;gap:4px;height:40px;margin-bottom:4px;}
+.ec-bar{flex:1;border-radius:3px 3px 0 0;background:var(--g);opacity:.25;}
+.ec-bar.on{opacity:1;}
+.ec-days{display:flex;gap:4px;}
+.ec-day{flex:1;text-align:center;font-size:8px;color:var(--gray);}
+.avail-row{display:flex;gap:5px;margin-bottom:10px;}
+.avail-slot{flex:1;text-align:center;}
+.avail-day{font-size:8px;color:var(--gray);font-weight:600;margin-bottom:3px;}
+.avail-dot{width:26px;height:26px;border-radius:50%;background:var(--g100);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--gray);cursor:pointer;transition:all .16s;border:1.5px solid transparent;}
+.avail-dot.on{background:var(--g);color:white;}
+.avail-dot.busy{background:#FFF0F0;color:var(--red);border-color:#FFD0D0;}
+.jc{background:white;border-radius:15px;padding:11px;margin-bottom:8px;box-shadow:var(--sh);cursor:pointer;transition:all .16s;}
+.jc:hover{transform:translateY(-2px);}
+.jt{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px;}
+.jty{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--earth);}
+.jrq{font-size:9px;color:var(--gray);margin-top:1px;}
+.jp{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--g);}
+.jm{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap;}
+.jch{display:flex;align-items:center;gap:3px;background:var(--g100);border-radius:6px;padding:3px 6px;font-size:9px;color:var(--gray2);}
+.ja{display:flex;gap:7px;}
+.ac{flex:2;background:var(--g);color:white;border:none;border-radius:9px;padding:9px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;cursor:pointer;}
+.dc{flex:1;background:var(--g100);color:var(--red);border:none;border-radius:9px;padding:9px;font-size:11px;font-weight:600;cursor:pointer;}
+/* WALLET */
+#wscreen{background:var(--cream);}
+.wh{background:linear-gradient(135deg,#0D1B2A,#1A2F44,#0F3460);padding:0 18px 14px;border-radius:0 0 30px 30px;flex-shrink:0;position:relative;overflow:hidden;}
+.wh::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:radial-gradient(circle,rgba(240,165,0,.2) 0%,transparent 70%);border-radius:50%;}
+.wh::after{content:'DIGNITY';position:absolute;bottom:-8px;right:14px;font-family:'Syne',sans-serif;font-size:38px;font-weight:900;color:rgba(255,255,255,.04);letter-spacing:2px;}
+.wc{background:linear-gradient(135deg,var(--gold),#F5C842);border-radius:17px;padding:14px;margin-top:11px;position:relative;overflow:hidden;box-shadow:0 5px 22px rgba(240,165,0,.3);}
+.wc::after{content:'F';position:absolute;top:-14px;right:14px;font-family:'Syne',sans-serif;font-size:80px;font-weight:900;color:rgba(255,255,255,.12);}
+.wcl{font-size:9px;color:rgba(61,31,0,.55);font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.wca{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--earth);margin:4px 0 3px;}
+.wcg{display:flex;align-items:center;gap:5px;}
+.gb{background:var(--earth);color:var(--gold);font-size:9px;font-weight:700;padding:2px 6px;border-radius:100px;}
+.gl{font-size:9px;color:rgba(61,31,0,.55);}
+/* Bonus box */
+.bonus-box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:11px 14px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;}
+.bonus-label{font-size:10px;color:rgba(255,255,255,.6);font-weight:600;}
+.bonus-amount{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--goldl);}
+.bonus-sub{font-size:9px;color:rgba(255,255,255,.4);margin-top:1px;}
+.w-acts{display:flex;gap:7px;margin-top:10px;}
+.wab{flex:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 5px;text-align:center;cursor:pointer;transition:background .16s;}
+.wab:hover{background:rgba(255,255,255,.16);}
+.wai{font-size:15px;margin-bottom:3px;}
+.wal2{font-size:9px;color:rgba(255,255,255,.65);font-weight:600;}
+.wb{flex:1;overflow-y:auto;padding:12px 16px 72px;-ms-overflow-style:none;scrollbar-width:none;}
+.wb::-webkit-scrollbar{display:none;}
+.mm-card{background:white;border-radius:15px;padding:12px;margin-bottom:10px;box-shadow:var(--sh);}
+.mmh{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+.mmt{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--earth);}
+.mmb{background:#E8F5EE;color:var(--g);font-size:9px;font-weight:700;padding:3px 8px;border-radius:100px;}
+.gc{height:40px;display:flex;align-items:flex-end;gap:3px;}
+.bar{flex:1;border-radius:3px 3px 0 0;background:var(--gold);opacity:.28;}
+.bar.on{opacity:1;}
+.mm-stats{display:flex;gap:7px;margin-top:7px;}
+.mm-stat{flex:1;background:var(--g100);border-radius:7px;padding:6px;text-align:center;}
+.mm-val{font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:var(--earth);}
+.mm-lbl2{font-size:8px;color:var(--gray);}
+.mmn{font-size:8px;color:var(--gray);margin-top:5px;}
+.tx{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--g100);}
+.txi{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.txi.inc{background:#E8F5EE;}.txi.exp{background:#FFF0F0;}.txi.grw{background:#FFF8E6;}
+.txi2 h4{font-size:11px;font-weight:600;color:var(--earth);}
+.txi2 p{font-size:9px;color:var(--gray);margin-top:1px;}
+.txa{margin-left:auto;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;}
+.txa.plus{color:var(--g);}.txa.minus{color:var(--red);}.txa.gold{color:var(--gold);}
+/* LEADERBOARD */
+#lb{background:var(--cream);}
+.lbh{background:var(--earth);padding:0 18px 13px;border-radius:0 0 24px 24px;flex-shrink:0;}
+.lbt{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:white;margin-bottom:1px;}
+.lbsub{font-size:10px;color:rgba(255,255,255,.4);margin-bottom:9px;}
+/* dual toggle */
+.lb-toggle{display:flex;background:rgba(255,255,255,.1);border-radius:10px;padding:3px;margin-bottom:10px;}
+.lb-tab{flex:1;text-align:center;padding:7px;border-radius:8px;font-size:10px;font-weight:700;cursor:pointer;color:rgba(255,255,255,.45);transition:all .16s;}
+.lb-tab.on{background:var(--gold);color:var(--earth);}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:5px;}
+.pi{display:flex;flex-direction:column;align-items:center;gap:3px;}
+.pav{width:38px;height:38px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;font-family:'Syne',sans-serif;color:white;}
+.pav.p1{background:var(--gold);color:var(--earth);width:48px;height:48px;border-radius:16px;font-size:18px;}
+.pav.p2{background:#888;}.pav.p3{background:#C8823A;}
+.pn2{font-size:9px;color:rgba(255,255,255,.7);font-weight:600;}
+.psc{font-size:8px;color:var(--goldl);}
+.pbl{border-radius:7px 7px 0 0;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:var(--earth);}
+.pbl.b1{background:var(--gold);width:52px;height:50px;font-size:20px;}
+.pbl.b2{background:rgba(255,255,255,.18);width:44px;height:34px;font-size:15px;color:rgba(255,255,255,.65);}
+.pbl.b3{background:rgba(255,255,255,.1);width:44px;height:24px;font-size:13px;color:rgba(255,255,255,.4);}
+.lbb{flex:1;overflow-y:auto;padding:11px 16px 72px;-ms-overflow-style:none;scrollbar-width:none;}
+.lbb::-webkit-scrollbar{display:none;}
+.li{background:white;border-radius:13px;padding:10px 11px;display:flex;align-items:center;gap:9px;margin-bottom:7px;box-shadow:var(--sh);cursor:pointer;transition:all .16s;}
+.li:hover{transform:translateX(3px);}
+.lr{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--gray);width:20px;text-align:center;}
+.la{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:var(--g);color:white;font-family:'Syne',sans-serif;flex-shrink:0;}
+.li2 h4{font-size:12px;font-weight:600;color:var(--earth);}
+.li2 p{font-size:9px;color:var(--gray);margin-top:1px;}
+.li3{margin-left:auto;text-align:right;}
+.li4{font-family:'Syne',sans-serif;font-size:12px;font-weight:800;color:var(--g);}
+.li5{font-size:8px;color:var(--gray);margin-top:1px;}
+.yt{display:inline-block;background:var(--gold);color:var(--earth);font-size:8px;font-weight:700;padding:1px 5px;border-radius:100px;margin-left:4px;}
+.ms-skill-tag{font-size:7px;background:var(--g100);color:var(--g);padding:1px 5px;border-radius:4px;font-weight:700;margin-left:3px;}
+/* NOTIFICATIONS */
+#notifs{background:var(--cream);}
+.nf-head{background:var(--g);padding:0 18px 13px;border-radius:0 0 24px 24px;flex-shrink:0;}
+.nf-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:white;margin-bottom:2px;}
+.nf-sub{font-size:11px;color:rgba(255,255,255,.55);}
+.nf-body{flex:1;overflow-y:auto;padding:13px 16px 72px;-ms-overflow-style:none;scrollbar-width:none;}
+.nf-body::-webkit-scrollbar{display:none;}
+.nf-item{background:white;border-radius:13px;padding:11px 13px;display:flex;gap:10px;margin-bottom:7px;box-shadow:var(--sh);cursor:pointer;transition:all .16s;border-left:3px solid transparent;}
+.nf-item:hover{transform:translateX(2px);}
+.nf-item.unread{border-left-color:var(--g);background:#FAFFF9;}
+.nf-item.gold-n{border-left-color:var(--gold);}
+.nf-item.geo{border-left-color:var(--blue);background:#F0F7FF;}
+.ni-icon{font-size:20px;flex-shrink:0;}
+.ni-title{font-size:11px;font-weight:700;color:var(--earth);margin-bottom:2px;}
+.ni-body{font-size:10px;color:var(--gray);line-height:1.45;}
+.ni-time{font-size:9px;color:var(--gray);margin-top:3px;}
+.nf-section-label{font-size:9px;font-weight:700;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;margin-top:4px;}
+/* BOTTOM NAV - 6 items */
+.bnav{position:absolute;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--g200);display:flex;padding:7px 0 14px;z-index:50;}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;opacity:.32;transition:opacity .16s;}
+.ni.on{opacity:1;}
+.nico{font-size:17px;}
+.nlbl{font-size:8px;font-weight:700;color:var(--earth);}
+.ni.on .nlbl{color:var(--g);}
+.nd2{width:3px;height:3px;background:var(--g);border-radius:50%;margin:0 auto;}
+/* PUSH */
+.push{position:absolute;top:66px;left:12px;right:12px;background:white;border-radius:15px;padding:10px 12px;box-shadow:0 6px 28px rgba(0,0,0,.18);display:none;align-items:center;gap:9px;z-index:100;animation:slideDown .28s ease;cursor:pointer;}
+.push.show{display:flex;}
+.pio{font-size:20px;flex-shrink:0;}
+.pt2{font-size:11px;font-weight:700;color:var(--earth);}
+.pb3{font-size:9px;color:var(--gray);margin-top:1px;line-height:1.4;}
+.px{margin-left:auto;font-size:13px;color:var(--gray);padding:3px;flex-shrink:0;}
+.push.geo-p{background:linear-gradient(135deg,#EFF6FF,white);}
+.back{background:rgba(255,255,255,.18);border:none;border-radius:8px;padding:6px 10px;color:white;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:background .16s;margin-bottom:8px;}
+.back:hover{background:rgba(255,255,255,.28);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:.3;transform:scale(.8);}50%{opacity:1;transform:scale(1.2);}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-14px);}to{opacity:1;transform:translateY(0);}}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+
+/* CONFIRM OVERLAY */
+.confirm-overlay{position:absolute;inset:0;z-index:200;background:rgba(0,0,0,.55);display:none;align-items:flex-end;}
+.confirm-overlay.show{display:flex;}
+.confirm-sheet{background:white;border-radius:28px 28px 0 0;width:100%;padding:20px 18px 28px;animation:slideUp .3s ease;max-height:90%;overflow-y:auto;}
+.confirm-sheet::-webkit-scrollbar{display:none;}
+.confirm-icon{width:64px;height:64px;background:var(--g);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 12px;}
+.confirm-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--earth);text-align:center;margin-bottom:4px;}
+.confirm-sub{font-size:12px;color:var(--gray);text-align:center;margin-bottom:18px;}
+.confirm-summary{background:var(--g100);border-radius:14px;padding:14px;margin-bottom:14px;}
+.cs-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.6);}
+.cs-row:last-child{border-bottom:none;}
+.cs-key{font-size:11px;color:var(--gray);}
+.cs-val{font-size:11px;font-weight:700;color:var(--earth);}
+.cs-val.g{color:var(--g);}
+.wa-confirm{background:#E7FEDB;border-radius:14px;padding:12px 14px;margin-bottom:14px;border:1px solid #C3F0B0;}
+.wa-confirm-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.wa-bubble{background:white;border-radius:0 10px 10px 10px;padding:10px 12px;font-size:10px;color:var(--gray2);line-height:1.6;}
+.wa-time{font-size:8px;color:#aaa;text-align:right;margin-top:4px;}
+.confirm-btns{display:flex;flex-direction:column;gap:8px;}
+.cb-primary{background:var(--g);color:white;border:none;border-radius:14px;padding:14px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;width:100%;transition:background .16s;}
+.cb-primary:hover{background:var(--gl);}
+.cb-secondary{background:var(--g100);color:var(--earth);border:none;border-radius:14px;padding:12px;font-size:13px;font-weight:600;cursor:pointer;width:100%;transition:background .16s;}
+.cb-secondary:hover{background:var(--g200);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="phone" id="phone">
+<div class="push geo-p" id="push-geo" onclick="dimNotif()"><div class="pio">📍</div><div><div class="pt2">📍 You just entered Surulere</div><div class="pb3">Taiwo (your barber) is 0.4km away and available now.</div></div><div class="px">✕</div></div>
+<div class="push" id="push-book" onclick="dimNotif()"><div class="pio">💇</div><div><div class="pt2">Freedom 🇳🇬</div><div class="pb3">Chidi — 3 weeks since your last cut! Book now →</div></div><div class="px">✕</div></div>
+
+<!-- SPLASH -->
+<div class="screen active" id="splash">
+  <div style="position:absolute;inset:0;background:var(--g);"></div>
+  <div class="sbg"></div>
+  <div style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;padding:0 20px;">
+    <div class="sin"><div class="lm">F</div><div class="lt2">Freedom</div><div class="ls">by Dignity</div></div>
+    <div class="stag">Your skills are your freedom.<br>Your time is your power.</div>
+    <button class="sbtn" onclick="go('onboard')">Get Started — It's Free →</button>
+    <button class="demo-btn" onclick="go('howto')">▶ See How It Works</button>
+    <div class="sf">🇳🇬 Nigeria · 🇰🇪 Kenya · 🇬🇭 Ghana · 🌍 54 Countries</div>
+    <div class="ai-badge">⚡ Powered by Freedom AI · A Dignity Platform</div>
+    <div style="position:relative;margin-top:10px;font-size:9px;color:rgba(255,255,255,.25);">No smartphone? Dial *347# from any phone</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="screen" id="howto">
+  <div class="sb lt" style="background:var(--g);"><span>9:41</span><span>●●●</span></div>
+  <div class="ht-head"><button class="back" onclick="go('splash')">← Back</button><div class="ht-title">How Freedom Works</div><div class="ht-sub">3 simple steps to get any service done</div></div>
+  <div class="ht-body">
+    <div class="ht-step"><div class="ht-num">🎙️</div><div class="ht-text"><h3>1. Request by Voice or Text</h3><p>Open Freedom and say "Book me a plumber for Tuesday 2PM" in English, Yoruba, Igbo, Hausa, Pidgin or any African language. Freedom AI understands you.</p></div></div>
+    <div class="ht-step"><div class="ht-num">📍</div><div class="ht-text"><h3>2. AI Matches You Instantly</h3><p>See verified providers near you on the map. Compare ratings, skills, distance and available time slots. Pick one or book a bundle of services at once.</p></div></div>
+    <div class="ht-step"><div class="ht-num">🔒</div><div class="ht-text"><h3>3. Pay Safely — Escrow Protected</h3><p>Your payment is held securely until the job is done. Confirm completion, rate your provider, and your Freedom Wallet Bonus grows every month.</p></div></div>
+    <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--earth);margin-bottom:8px;">WhatsApp Confirmation</div>
+    <div class="wa-preview">
+      <div class="wa-header"><div class="wa-dot">F</div><div><div class="wa-name">Freedom Nigeria</div><div style="font-size:9px;color:#555;">Official Business Account ✓</div></div></div>
+      <div class="wa-msg">✅ <b>Booking Confirmed!</b><br><br>Service: Plumbing — Drain Repair<br>Provider: Aminu Okonkwo ⭐ 4.9<br>Date: Tuesday Apr 1 · 2:00 PM<br>Location: 14 Bode Thomas, Surulere<br><br>Payment ₦7,875 held in escrow 🔒<br><br>Aminu's number: +234 ••• ••• 4521<br><br><i>Rate your experience after the job to keep Freedom strong 💪</i></div>
+    </div>
+    <div class="ussd-note"><div class="ussd-code">*347#</div><div class="ussd-sub">No smartphone? Use USSD on any feature phone across Nigeria</div></div>
+    <button class="cta gold" onclick="go('onboard')" style="margin-bottom:0;">Get Started Free →</button>
+  </div>
+</div>
+
+<!-- METRICS -->
+<div class="screen" id="metrics">
+  <div class="sb dk"><span>9:41</span><span>●●●</span></div>
+  <div class="met-head"><button class="back" style="background:rgba(255,255,255,.15);" onclick="go('home')">← Dashboard</button><div class="met-title">Freedom Traction</div><div class="met-sub">Live platform metrics · Nigeria Launch</div></div>
+  <div class="met-body">
+    <div class="big-stat-grid">
+      <div class="big-stat"><div class="big-val" style="color:var(--g);">2,847</div><div class="big-lbl">Providers Onboarded</div><div class="big-sub">↑ 340 this week</div></div>
+      <div class="big-stat"><div class="big-val" style="color:var(--gold);">14,201</div><div class="big-lbl">Bookings Completed</div><div class="big-sub">↑ 1,240 this week</div></div>
+      <div class="big-stat"><div class="big-val" style="color:var(--blue);">4.82⭐</div><div class="big-lbl">Avg Provider Rating</div><div class="big-sub">Across all services</div></div>
+      <div class="big-stat"><div class="big-val" style="color:var(--earth);">₦ 18M</div><div class="big-lbl">Paid to Providers</div><div class="big-sub">This month</div></div>
+    </div>
+    <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--earth);margin-bottom:10px;">Top Services by Demand</div>
+    <div class="progress-row"><div class="pr-label"><div class="pr-name">🔧 Plumbing</div><div class="pr-val">23%</div></div><div class="pr-bar"><div class="pr-fill" style="width:23%"></div></div></div>
+    <div class="progress-row"><div class="pr-label"><div class="pr-name">💇 Barber & Hair</div><div class="pr-val">19%</div></div><div class="pr-bar"><div class="pr-fill" style="width:19%"></div></div></div>
+    <div class="progress-row"><div class="pr-label"><div class="pr-name">🧹 Cleaning</div><div class="pr-val">16%</div></div><div class="pr-bar"><div class="pr-fill" style="width:16%"></div></div></div>
+    <div class="progress-row"><div class="pr-label"><div class="pr-name">⚡ Electrical</div><div class="pr-val">14%</div></div><div class="pr-bar"><div class="pr-fill" style="width:14%"></div></div></div>
+    <div class="progress-row"><div class="pr-label"><div class="pr-name">🚗 Mechanic</div><div class="pr-val">11%</div></div><div class="pr-bar"><div class="pr-fill" style="width:11%"></div></div></div>
+    <div class="progress-row"><div class="pr-label"><div class="pr-name">📸 Photography</div><div class="pr-val">8%</div></div><div class="pr-bar"><div class="pr-fill" style="width:8%"></div></div></div>
+    <div class="progress-row"><div class="pr-label"><div class="pr-name">✂️ Tailoring & Styling</div><div class="pr-val">9%</div></div><div class="pr-bar"><div class="pr-fill" style="width:9%"></div></div></div>
+    <div style="background:var(--g100);border-radius:12px;padding:12px 14px;margin-top:4px;"><div style="font-size:11px;color:var(--earth);font-weight:600;margin-bottom:3px;">🌍 Expansion Pipeline</div><div style="font-size:10px;color:var(--gray);line-height:1.6;">🇳🇬 Nigeria — Live · 🇰🇪 Kenya — Q3 2026 · 🇬🇭 Ghana — Q3 2026 · 🇿🇦 South Africa — Q4 2026 · 🇪🇬 Egypt — 2027</div></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="nico">🏠</div><div class="nlbl">Home</div></div>
+    <div class="ni" onclick="go('matching')"><div class="nico">📍</div><div class="nlbl">Map</div></div>
+    <div class="ni" onclick="go('services-screen')"><div class="nico">🛠️</div><div class="nlbl">Services</div></div>
+    <div class="ni" onclick="go('booking')"><div class="nico">📋</div><div class="nlbl">Bookings</div></div>
+    <div class="ni" onclick="go('wscreen')"><div class="nico">💰</div><div class="nlbl">Wallet</div></div>
+    <div class="ni on"><div class="nico">📊</div><div class="nlbl">Stats</div><div class="nd2"></div></div>
+  </div>
+</div>
+
+<!-- ONBOARDING -->
+<div class="screen" id="onboard">
+  <div class="sb lt" style="background:var(--g);"><span>9:41</span><span>●●●</span></div>
+  <div class="obh"><div class="obt">Welcome to Freedom 🇳🇬</div><div class="obs">How will you use Freedom today?</div></div>
+  <div class="obb">
+    <div class="rc" onclick="selRole(this,'req')"><div class="rci gd">🏠</div><div><div class="rci2">I Need Services</div><div class="rci3">Book trusted local professionals in minutes</div></div><div class="rck"></div></div>
+    <div class="rc" onclick="selRole(this,'prov')"><div class="rci g">🛠️</div><div><div class="rci2">I Provide Services</div><div class="rci3">Earn on your schedule — any skill counts</div></div><div class="rck"></div></div>
+    <div class="rc sel" onclick="selRole(this,'both')"><div class="rci b">⚡</div><div><div class="rci2">Both — True Freedom</div><div class="rci3">Earn AND book. The full experience.</div></div><div class="rck"></div></div>
+    <div class="lh"><div class="lbl" style="margin:0;">Your Language(s)</div><div class="sa2" id="saBtn" onclick="selectAll()">Select All</div></div>
+    <div class="chips" id="langChips">
+      <div class="chip on" onclick="togLang(this)">English</div>
+      <div class="chip" onclick="togLang(this)">Yoruba</div>
+      <div class="chip" onclick="togLang(this)">Igbo</div>
+      <div class="chip" onclick="togLang(this)">Hausa</div>
+      <div class="chip" onclick="togLang(this)">Pidgin</div>
+      <div class="chip" onclick="togLang(this)">Swahili</div>
+      <div class="chip" onclick="togLang(this)">Zulu</div>
+      <div class="chip" onclick="togLang(this)">Amharic</div>
+    </div>
+    <div class="lbl">Your Country <span style="font-size:9px;color:var(--gray);font-weight:400;letter-spacing:0;">(select one)</span></div>
+    <div class="country-chips" id="countryChips">
+      <div class="cc on" onclick="selCountry(this)">🇳🇬 Nigeria</div>
+      <div class="cc cs" onclick="selCountry(this)">🇰🇪 Kenya <span class="coming-soon-badge">Soon</span></div>
+      <div class="cc cs" onclick="selCountry(this)">🇬🇭 Ghana <span class="coming-soon-badge">Soon</span></div>
+      <div class="cc cs" onclick="selCountry(this)">🇿🇦 South Africa <span class="coming-soon-badge">Soon</span></div>
+      <div class="cc cs" onclick="selCountry(this)">🇪🇬 Egypt <span class="coming-soon-badge">Soon</span></div>
+      <div class="cc cs" onclick="selCountry(this)">🌍 Other <span class="coming-soon-badge">Soon</span></div>
+    </div>
+  </div>
+  <div class="obf">
+    <button class="cta gold" id="obCta" onclick="handleOnboardContinue()">Continue →</button>
+    <div class="obn">Free to join · No listing fees · ⚡ Powered by Freedom AI</div>
+  </div>
+</div>
+
+<!-- PROVIDER ONBOARDING -->
+<div class="screen" id="prov-onboard">
+  <div class="sb" style="background:var(--earth);color:rgba(255,255,255,.7);"><span>9:42</span><span>●●●</span></div>
+  <div class="po-head"><button class="back" onclick="go('onboard')">← Back</button><div class="po-title">Set Up Your Provider Profile</div><div class="po-sub">Takes 2 minutes · Earn from Day 1</div></div>
+  <div class="po-body">
+    <div class="step-row"><div class="step-num">1</div><div class="step-label">Your Skills (select all that apply)</div></div>
+    <div class="skill-chips">
+      <div class="skill-chip on" onclick="this.classList.toggle('on')">🔧 Plumbing</div>
+      <div class="skill-chip" onclick="this.classList.toggle('on')">⚡ Electrical</div>
+      <div class="skill-chip on" onclick="this.classList.toggle('on')">💇 Barber</div>
+      <div class="skill-chip" onclick="this.classList.toggle('on')">✂️ Tailoring</div>
+      <div class="skill-chip" onclick="this.classList.toggle('on')">📸 Photography</div>
+      <div class="skill-chip" onclick="this.classList.toggle('on')">💄 Makeup</div>
+      <div class="skill-chip" onclick="this.classList.toggle('on')">🧹 Cleaning</div>
+      <div class="skill-chip" onclick="this.classList.toggle('on')">🚗 Mechanic</div>
+      <div class="skill-chip" onclick="this.classList.toggle('on')">🎓 Tutoring</div>
+      <div class="skill-chip" onclick="this.classList.toggle('on')">+ Add skill</div>
+    </div>
+    <div class="step-row"><div class="step-num">2</div><div class="step-label">Join a Trade Association (Recommended)</div></div>
+    <div class="assoc-card"><div class="assoc-icon">🔧</div><div><div class="assoc-name">Lagos State Plumbers Association</div><div class="assoc-members">2,847 members · Freedom Partner</div></div><div style="margin-left:auto;font-size:10px;color:var(--g);font-weight:700;">Join →</div></div>
+    <div class="assoc-card"><div class="assoc-icon">💇</div><div><div class="assoc-name">Nigerian Barbers & Stylists Guild</div><div class="assoc-members">5,120 members · Freedom Partner</div></div><div style="margin-left:auto;font-size:10px;color:var(--g);font-weight:700;">Join →</div></div>
+    <div class="step-row" style="margin-top:4px;"><div class="step-num">3</div><div class="step-label">Verification (builds trust & bookings)</div></div>
+    <div class="verify-row"><div class="vicon done">✅</div><div><div class="vtext">Phone Number</div><div class="vsub">+234 •••• 4921</div></div><div class="vstatus done">Verified</div></div>
+    <div class="verify-row"><div class="vicon pend">🪪</div><div><div class="vtext">National ID / NIN</div><div class="vsub">Upload a clear photo</div></div><div class="vstatus pend">Pending</div></div>
+    <div class="verify-row"><div class="vicon pend">🎬</div><div><div class="vtext">Skills Video (30 sec)</div><div class="vsub">Show what you can do</div></div><div class="vstatus pend">Pending</div></div>
+  </div>
+  <div class="obf"><button class="cta gold" onclick="go('home')">Start Earning on Freedom →</button><div class="obn">Complete verification later · Unlocks more bookings</div></div>
+</div>
+
+<!-- HOME -->
+<div class="screen" id="home">
+  <div class="sb lt" style="background:var(--g);"><span>9:41</span><span>🔋●●●</span></div>
+  <div class="hh">
+    <div class="hr"><div><div class="gr">Good morning,</div><div class="un">Chidi Okafor ⚡</div></div><button class="nb" onclick="go('notifs')">🔔<div class="nd"></div></button></div>
+    <div class="wpill" onclick="go('wscreen')"><div><div class="wl">Freedom Wallet · Dignity Financial</div><div class="wa">₦ 24,750</div><div class="wg">▲ +₦312 Bonus earned this month 💰</div></div><div style="color:rgba(255,255,255,.45);font-size:16px;">→</div></div>
+  </div>
+  <div class="founder-msg"><div class="fm-avatar">LO</div><div><div class="fm-text">"Your skills are your dignity. Go out and earn it today. 💪"</div><div class="fm-name">— Lanre Ojutalayo, Founder of Freedom</div></div></div>
+  <div class="mode-switch">
+    <button class="ms-btn active" id="reqBtn" onclick="setMode('req')">🏠 Request Service</button>
+    <button class="ms-btn" id="provBtn" onclick="setMode('prov')">🛠️ Provider Mode</button>
+  </div>
+  <div class="vb" onclick="activateVoice()"><div class="mic" id="micBtn">🎙️</div><div class="vp" id="vp">"Book me a plumber for Tuesday 2PM..."</div><div class="vat" id="vat">Listening... speak now</div></div>
+  <div class="hs">
+    <div class="bc" onclick="go('matching')">
+      <div class="bct">✨ AI Bundle — All Available Tuesday 2PM Near You</div>
+      <div class="bis"><div class="bi">🔧 Plumber</div><div class="bi">💇 Barber</div><div class="bi">🧹 Cleaner</div></div>
+      <button class="bcta" onclick="event.stopPropagation();go('matching')">Book All 3 →</button>
+      <div style="clear:both;font-size:9px;color:rgba(255,255,255,.4);margin-top:7px;">Save ₦800 on bundle · 1 provider, 3 services</div>
+    </div>
+    <div class="sh"><div class="st">Popular Services</div><div class="sea" onclick="go('services-screen')">All 47 →</div></div>
+    <div class="cg">
+      <div class="ci" onclick="bookService('Plumbing')"><div class="ce">🔧</div><div class="cn">Plumbing</div></div>
+      <div class="ci" onclick="bookService('Electrical')"><div class="ce">⚡</div><div class="cn">Electrical</div></div>
+      <div class="ci" onclick="bookService('Barber')"><div class="ce">💇</div><div class="cn">Barber</div></div>
+      <div class="ci" onclick="bookService('Cleaning')"><div class="ce">🧹</div><div class="cn">Cleaning</div></div>
+      <div class="ci" onclick="bookService('Photography')"><div class="ce">📸</div><div class="cn">Photography</div></div>
+      <div class="ci" onclick="bookService('Tailoring')"><div class="ce">✂️</div><div class="cn">Tailoring</div></div>
+      <div class="ci" onclick="bookService('Makeup')"><div class="ce">💄</div><div class="cn">Makeup</div></div>
+      <div class="ci" onclick="bookService('Mechanic')"><div class="ce">🚗</div><div class="cn">Mechanic</div></div>
+      <div class="ci" onclick="bookService('Hairdresser')"><div class="ce">💈</div><div class="cn">Hairdresser</div></div>
+      <div class="ci" onclick="bookService('Stylist')"><div class="ce">👗</div><div class="cn">Stylist</div></div>
+      <div class="ci" onclick="bookService('Tutoring')"><div class="ce">🎓</div><div class="cn">Tutoring</div></div>
+      <div class="ci more-box" onclick="go('services-screen')"><div class="ce">+36</div><div class="cn">More</div></div>
+    </div>
+    <div class="sh" style="margin-top:3px;"><div class="st">Booked Before</div><div class="sea">History →</div></div>
+    <div class="rc2" onclick="bookService('Plumbing')"><div class="av">AO</div><div><div class="pi2">Aminu Okonkwo</div><div class="pi3">🔧 Plumber · ⚡ Electrician · Surulere</div></div><div class="rb"><div class="rn">4.9</div><div class="rs">★★★★★</div></div></div>
+    <div class="rc2" onclick="bookService('Barber')"><div class="av" style="background:var(--gold);color:var(--earth);">TK</div><div><div class="pi2">Taiwo Kemi</div><div class="pi3">💇 Barber · 📸 Photographer · Yaba</div></div><div class="rb"><div class="rn">4.7</div><div class="rs">★★★★★</div></div></div>
+  </div>
+  <div class="bnav">
+    <div class="ni on" onclick="go('home')"><div class="nico">🏠</div><div class="nlbl">Home</div><div class="nd2"></div></div>
+    <div class="ni" onclick="go('matching')"><div class="nico">📍</div><div class="nlbl">Map</div></div>
+    <div class="ni" onclick="go('services-screen')"><div class="nico">🛠️</div><div class="nlbl">Services</div></div>
+    <div class="ni" onclick="go('booking')"><div class="nico">📋</div><div class="nlbl">Bookings</div></div>
+    <div class="ni" onclick="go('wscreen')"><div class="nico">💰</div><div class="nlbl">Wallet</div></div>
+    <div class="ni" onclick="go('lb')"><div class="nico">🏆</div><div class="nlbl">Leaders</div></div>
+  </div>
+</div>
+
+<!-- SERVICES SCREEN -->
+<div class="screen" id="services-screen">
+  <div class="sb lt" style="background:var(--g);"><span>9:41</span><span>●●●</span></div>
+  <div class="svc-head">
+    <button class="back" onclick="go('home')">← Back</button>
+    <div class="svc-title">All Services</div>
+    <div class="svc-sub">47 services · Tap any to find providers near you</div>
+    <input class="svc-search" placeholder="🔍 Search any service..." oninput="filterServices(this.value)">
+  </div>
+  <div class="svc-body" id="svcBody">
+    <div class="svc-cat-label">🔥 Most Requested</div>
+    <div class="svc-grid">
+      <div class="svc-item pop" onclick="bookService('Plumbing')"><div class="svc-emoji">🔧</div><div class="svc-name">Plumbing</div><div class="pop-tag">Most Booked</div></div>
+      <div class="svc-item pop" onclick="bookService('Barber')"><div class="svc-emoji">💇</div><div class="svc-name">Barber</div><div class="pop-tag">Popular</div></div>
+      <div class="svc-item pop" onclick="bookService('Cleaning')"><div class="svc-emoji">🧹</div><div class="svc-name">Cleaning</div><div class="pop-tag">Popular</div></div>
+      <div class="svc-item pop" onclick="bookService('Electrical')"><div class="svc-emoji">⚡</div><div class="svc-name">Electrical</div><div class="pop-tag">Popular</div></div>
+      <div class="svc-item pop" onclick="bookService('Mechanic')"><div class="svc-emoji">🚗</div><div class="svc-name">Mechanic</div><div class="pop-tag">Popular</div></div>
+      <div class="svc-item pop" onclick="bookService('Makeup')"><div class="svc-emoji">💄</div><div class="svc-name">Makeup</div><div class="pop-tag">Trending</div></div>
+    </div>
+    <div class="svc-cat-label">🏠 Home Services</div>
+    <div class="svc-grid">
+      <div class="svc-item" onclick="bookService('Plumbing')"><div class="svc-emoji">🔧</div><div class="svc-name">Plumbing</div></div>
+      <div class="svc-item" onclick="bookService('Electrical')"><div class="svc-emoji">⚡</div><div class="svc-name">Electrical</div></div>
+      <div class="svc-item" onclick="bookService('Cleaning')"><div class="svc-emoji">🧹</div><div class="svc-name">Cleaning</div></div>
+      <div class="svc-item" onclick="bookService('Painting')"><div class="svc-emoji">🎨</div><div class="svc-name">Painting</div></div>
+      <div class="svc-item" onclick="bookService('Carpentry')"><div class="svc-emoji">🪵</div><div class="svc-name">Carpentry</div></div>
+      <div class="svc-item" onclick="bookService('Tiling')"><div class="svc-emoji">🟦</div><div class="svc-name">Tiling</div></div>
+      <div class="svc-item" onclick="bookService('AC Repair')"><div class="svc-emoji">❄️</div><div class="svc-name">AC Repair</div></div>
+      <div class="svc-item" onclick="bookService('Generator Repair')"><div class="svc-emoji">⚙️</div><div class="svc-name">Generator</div></div>
+      <div class="svc-item" onclick="bookService('Pest Control')"><div class="svc-emoji">🦟</div><div class="svc-name">Pest Control</div></div>
+      <div class="svc-item" onclick="bookService('Laundry')"><div class="svc-emoji">👕</div><div class="svc-name">Laundry</div></div>
+      <div class="svc-item" onclick="bookService('Moving & Packing')"><div class="svc-emoji">📦</div><div class="svc-name">Moving</div></div>
+      <div class="svc-item" onclick="bookService('Security Install')"><div class="svc-emoji">🔒</div><div class="svc-name">Security</div></div>
+    </div>
+    <div class="svc-cat-label">💅 Beauty & Wellness</div>
+    <div class="svc-grid">
+      <div class="svc-item" onclick="bookService('Barber')"><div class="svc-emoji">💇</div><div class="svc-name">Barber</div></div>
+      <div class="svc-item" onclick="bookService('Hairdresser')"><div class="svc-emoji">💈</div><div class="svc-name">Hairdresser</div></div>
+      <div class="svc-item" onclick="bookService('Makeup')"><div class="svc-emoji">💄</div><div class="svc-name">Makeup</div></div>
+      <div class="svc-item" onclick="bookService('Stylist')"><div class="svc-emoji">👗</div><div class="svc-name">Stylist</div></div>
+      <div class="svc-item" onclick="bookService('Nail Technician')"><div class="svc-emoji">💅</div><div class="svc-name">Nail Tech</div></div>
+      <div class="svc-item" onclick="bookService('Massage')"><div class="svc-emoji">💆</div><div class="svc-name">Massage</div></div>
+      <div class="svc-item" onclick="bookService('Personal Trainer')"><div class="svc-emoji">🏋️</div><div class="svc-name">PT / Fitness</div></div>
+      <div class="svc-item" onclick="bookService('Braiding')"><div class="svc-emoji">🧖</div><div class="svc-name">Braiding</div></div>
+      <div class="svc-item" onclick="bookService('Eyebrow Threading')"><div class="svc-emoji">✨</div><div class="svc-name">Eyebrows</div></div>
+    </div>
+    <div class="svc-cat-label">🔩 Trade Skills</div>
+    <div class="svc-grid">
+      <div class="svc-item" onclick="bookService('Mechanic')"><div class="svc-emoji">🚗</div><div class="svc-name">Mechanic</div></div>
+      <div class="svc-item" onclick="bookService('Welding')"><div class="svc-emoji">🔥</div><div class="svc-name">Welding</div></div>
+      <div class="svc-item" onclick="bookService('Phone Repair')"><div class="svc-emoji">📱</div><div class="svc-name">Phone Repair</div></div>
+      <div class="svc-item" onclick="bookService('Appliance Repair')"><div class="svc-emoji">🔌</div><div class="svc-name">Appliances</div></div>
+      <div class="svc-item" onclick="bookService('Roofing')"><div class="svc-emoji">🏠</div><div class="svc-name">Roofing</div></div>
+      <div class="svc-item" onclick="bookService('Borehole')"><div class="svc-emoji">💧</div><div class="svc-name">Borehole</div></div>
+    </div>
+    <div class="svc-cat-label">🎭 Creative & Events</div>
+    <div class="svc-grid">
+      <div class="svc-item" onclick="bookService('Photography')"><div class="svc-emoji">📸</div><div class="svc-name">Photography</div></div>
+      <div class="svc-item" onclick="bookService('Videography')"><div class="svc-emoji">🎥</div><div class="svc-name">Videography</div></div>
+      <div class="svc-item" onclick="bookService('DJ')"><div class="svc-emoji">🎧</div><div class="svc-name">DJ / MC</div></div>
+      <div class="svc-item" onclick="bookService('Event Planning')"><div class="svc-emoji">🎉</div><div class="svc-name">Events</div></div>
+      <div class="svc-item" onclick="bookService('Catering')"><div class="svc-emoji">🍽️</div><div class="svc-name">Catering</div></div>
+      <div class="svc-item" onclick="bookService('Baker')"><div class="svc-emoji">🎂</div><div class="svc-name">Baker</div></div>
+    </div>
+    <div class="svc-cat-label">📚 Education & More</div>
+    <div class="svc-grid">
+      <div class="svc-item" onclick="bookService('Tutoring')"><div class="svc-emoji">🎓</div><div class="svc-name">Tutoring</div></div>
+      <div class="svc-item" onclick="bookService('Music Lessons')"><div class="svc-emoji">🎵</div><div class="svc-name">Music</div></div>
+      <div class="svc-item" onclick="bookService('Tailoring')"><div class="svc-emoji">✂️</div><div class="svc-name">Tailoring</div></div>
+      <div class="svc-item" onclick="bookService('Shoe Repair')"><div class="svc-emoji">👟</div><div class="svc-name">Shoe Repair</div></div>
+      <div class="svc-item" onclick="bookService('Delivery')"><div class="svc-emoji">🛵</div><div class="svc-name">Delivery</div></div>
+      <div class="svc-item" onclick="bookService('Babysitting')"><div class="svc-emoji">👶</div><div class="svc-name">Babysitting</div></div>
+      <div class="svc-item" onclick="bookService('Gardening')"><div class="svc-emoji">🌿</div><div class="svc-name">Gardening</div></div>
+      <div class="svc-item" onclick="bookService('Graphic Design')"><div class="svc-emoji">🎨</div><div class="svc-name">Design</div></div>
+    </div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="nico">🏠</div><div class="nlbl">Home</div></div>
+    <div class="ni" onclick="go('matching')"><div class="nico">📍</div><div class="nlbl">Map</div></div>
+    <div class="ni on"><div class="nico">🛠️</div><div class="nlbl">Services</div><div class="nd2"></div></div>
+    <div class="ni" onclick="go('booking')"><div class="nico">📋</div><div class="nlbl">Bookings</div></div>
+    <div class="ni" onclick="go('wscreen')"><div class="nico">💰</div><div class="nlbl">Wallet</div></div>
+    <div class="ni" onclick="go('lb')"><div class="nico">🏆</div><div class="nlbl">Leaders</div></div>
+  </div>
+</div>
+
+<!-- MATCHING MAP -->
+<div class="screen" id="matching">
+  <div class="mbg" id="mapBg"></div>
+  <div class="mb" style="left:28px;top:108px;width:52px;height:34px;"></div>
+  <div class="mb" style="left:104px;top:126px;width:36px;height:46px;"></div>
+  <div class="mb" style="left:192px;top:92px;width:62px;height:30px;"></div>
+  <div class="mb" style="left:268px;top:118px;width:44px;height:40px;"></div>
+  <div class="mb" style="left:36px;top:200px;width:40px;height:52px;"></div>
+  <div class="mb" style="left:124px;top:218px;width:48px;height:34px;"></div>
+  <div class="mb" style="left:228px;top:184px;width:56px;height:44px;"></div>
+  <div class="mb" style="left:298px;top:202px;width:36px;height:48px;"></div>
+  <!-- rings animate with zoom -->
+  <div class="ring" id="ring1" style="left:188px;top:310px;width:74px;height:74px;"></div>
+  <div class="ring" id="ring2" style="left:188px;top:310px;width:128px;height:128px;"></div>
+  <div class="ring" id="ring3" style="left:188px;top:310px;width:190px;height:190px;"></div>
+  <div class="yp" id="youPin" style="left:188px;top:310px;"><div class="yl">YOU</div><div class="yd"></div></div>
+  <!-- pins animate with zoom -->
+  <div class="pin tp" id="pin1" style="left:144px;top:252px;" onclick="openDetail('AO','Aminu Okonkwo','🔧 Plumber · ⚡ Electrician','4.9','127','0.8km','#1A6B3C',['🔧 Plumber','⚡ Electrician'],'Lagos Plumbers Assoc.','✅ 🏅')"><div class="pb"><span>⭐</span>AO·4.9</div><div class="pt"></div></div>
+  <div class="pin" id="pin2" style="left:234px;top:238px;" onclick="openDetail('BB','Babatunde Bello','🔧 Plumber · 🏗️ Repairs','4.7','89','1.4km','#3D1F00',['🔧 Plumber','🏗️ Repairs'],'','✅')"><div class="pb"><span>🔧</span>BB·4.7</div><div class="pt"></div></div>
+  <div class="pin rs" id="pin3" style="left:106px;top:272px;" onclick="openDetail('CM','Chukwu Madu','🔧 New Provider','4.8','12','2.1km','#5B5BD6',['🔧 Plumber'],'','🌟')"><div class="pb"><span>🌟</span>CM·4.8</div><div class="pt"></div></div>
+  <div class="pin" id="pin4" style="left:252px;top:280px;" onclick="openDetail('TK','Taiwo Kemi','💇 Barber · 📸 Photographer','4.7','61','2.4km','#F0A500',['💇 Barber','📸 Photographer','💄 Makeup'],'Nigerian Barbers Guild','✅ 🏅')"><div class="pb"><span>💇</span>TK·4.7</div><div class="pt"></div></div>
+  <!-- Extra pins visible in wider mode -->
+  <div class="pin" id="pin5" style="left:58px;top:180px;opacity:0;pointer-events:none;transition:all .4s;" onclick="openDetail('EO','Emeka Obi','🔧 Plumber','4.5','34','3.8km','#2C6E49',['🔧 Plumber'],'','✅')"><div class="pb"><span>🔧</span>EO·4.5</div><div class="pt"></div></div>
+  <div class="pin" id="pin6" style="left:320px;top:160px;opacity:0;pointer-events:none;transition:all .4s;" onclick="openDetail('FA','Fatima A.','💄 Makeup','4.6','28','4.2km','#C8823A',['💄 Makeup','✂️ Styling'],'','✅')"><div class="pb"><span>💄</span>FA·4.6</div><div class="pt"></div></div>
+  <!-- Map top overlay -->
+  <div class="mt">
+    <div class="sb lt"><span>9:43</span><span>●●●</span></div>
+    <button class="back" onclick="go('home')">← Back</button>
+    <div class="rp"><div class="rpl">YOUR REQUEST</div><div class="rpt" id="mapRequestText">🔧 Plumber — Tuesday 2PM · Surulere, Lagos</div></div>
+    <div class="air"><div class="aid"></div><div class="aid"></div><div class="aid"></div><div class="ail" id="mapAiText">Freedom AI matched 4 providers near you · Tap any pin</div></div>
+    <div class="priv-toggle">
+      <div class="priv-pill">
+        <div class="priv-opt on" id="nearBtn" onclick="setProx('near')">📍 Near Me</div>
+        <div class="priv-opt" id="wideBtn" onclick="setProx('wide')">🌐 Wider Area</div>
+      </div>
+      <div class="priv-lbl">Tap to expand or shrink search area</div>
+    </div>
+  </div>
+  <!-- Bottom sheet -->
+  <div class="bsh">
+    <div class="bshi">
+      <div class="bshh"></div>
+      <div class="bsht"><span id="providerCount">4 Providers Nearby</span><span style="font-size:10px;color:var(--g);">Rating ▼</span></div>
+      <div class="prr tp" onclick="openDetail('AO','Aminu Okonkwo','🔧 Plumber · ⚡ Electrician','4.9','127','0.8km','#1A6B3C',['🔧 Plumber','⚡ Electrician'],'Lagos Plumbers Assoc.','✅ 🏅')">
+        <div class="pra" style="background:#1A6B3C;">AO</div>
+        <div><div class="prn">Aminu <span style="background:var(--gold);color:var(--earth);font-size:8px;font-weight:700;padding:1px 5px;border-radius:100px;">TOP</span></div><div class="prd">🔧 ⚡ · Verified · Assoc. Member</div></div>
+        <div class="prrt"><div class="prr2">⭐ 4.9</div><div class="prdist">📍 0.8km</div><button class="prbk" onclick="event.stopPropagation();go('booking')">Book</button></div>
+      </div>
+      <div class="prr" onclick="openDetail('TK','Taiwo Kemi','💇 Barber · 📸 Photographer','4.7','61','2.4km','#F0A500',['💇 Barber','📸 Photographer','💄 Makeup'],'Nigerian Barbers Guild','✅ 🏅')">
+        <div class="pra" style="background:var(--gold);color:var(--earth);">TK</div>
+        <div><div class="prn">Taiwo <span style="background:var(--purple);color:white;font-size:8px;font-weight:700;padding:1px 5px;border-radius:100px;">3 Skills</span></div><div class="prd">💇 📸 💄 · Multi-skill Provider</div></div>
+        <div class="prrt"><div class="prr2">⭐ 4.7</div><div class="prdist">📍 2.4km</div><button class="prbk" onclick="event.stopPropagation();go('booking')">Book</button></div>
+      </div>
+      <div class="prr" onclick="openDetail('CM','Chukwu Madu','🔧 Plumber · New on Freedom','4.8','12','2.1km','#5B5BD6',['🔧 Plumber'],'','🌟 Rising Star')">
+        <div class="pra" style="background:#5B5BD6;">CM</div>
+        <div><div class="prn">Chukwu <span style="background:var(--g);color:white;font-size:8px;font-weight:700;padding:1px 5px;border-radius:100px;">🌟 New</span></div><div class="prd">🔧 Plumber · 10% off first booking</div></div>
+        <div class="prrt"><div class="prr2">⭐ 4.8</div><div class="prdist">📍 2.1km</div><button class="prbk gd" onclick="event.stopPropagation();go('booking')">Save →</button></div>
+      </div>
+    </div>
+  </div>
+  <!-- Provider detail popup -->
+  <div class="pdp" id="pdetail" onclick="closeDetail(event)">
+    <div class="pdc">
+      <div class="pdh"><div class="pda" id="pdAva">AO</div><div><div class="pdn" id="pdName">Aminu</div><div class="pdsk" id="pdSkills">🔧 Plumber</div></div></div>
+      <div class="multi-skill" id="pdSkillTags"></div>
+      <div class="pdst">
+        <div class="sb2"><div class="sv2" id="pdRating">4.9⭐</div><div class="sl2">Rating</div></div>
+        <div class="sb2"><div class="sv2" id="pdJobs">127</div><div class="sl2">Jobs</div></div>
+        <div class="sb2"><div class="sv2" id="pdDist">0.8km</div><div class="sl2">Distance</div></div>
+        <div class="sb2"><div class="sv2" id="pdVerify">✅🏅</div><div class="sl2">Verified</div></div>
+      </div>
+      <div class="assoc-badge" id="pdAssoc"><span>🏅</span><div><div style="font-size:10px;font-weight:700;color:var(--earth);" id="pdAssocName">Lagos Plumbers Assoc.</div><div style="font-size:9px;color:var(--gray);">Member · Freedom Partner</div></div></div>
+      <div class="lbl" style="margin-bottom:5px;">Available — Tuesday</div>
+      <div class="slots"><div class="slot av">12PM</div><div class="slot sel">2PM</div><div class="slot av">3PM</div><div class="slot bz">4PM</div><div class="slot av">5PM</div></div>
+      <div class="cancel-note">⚠️ Free cancellation up to 2 hours before. Late: 20% fee applies.</div>
+      <div class="pdbt"><button class="pdbk" onclick="go('booking')">Book for 2PM →</button><button class="pdcl" onclick="closeDetail()">Close</button></div>
+    </div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="nico">🏠</div><div class="nlbl">Home</div></div>
+    <div class="ni on"><div class="nico">📍</div><div class="nlbl">Map</div><div class="nd2"></div></div>
+    <div class="ni" onclick="go('services-screen')"><div class="nico">🛠️</div><div class="nlbl">Services</div></div>
+    <div class="ni" onclick="go('booking')"><div class="nico">📋</div><div class="nlbl">Bookings</div></div>
+    <div class="ni" onclick="go('wscreen')"><div class="nico">💰</div><div class="nlbl">Wallet</div></div>
+    <div class="ni" onclick="go('lb')"><div class="nico">🏆</div><div class="nlbl">Leaders</div></div>
+  </div>
+</div>
+
+<!-- BOOKING -->
+<div class="screen" id="booking">
+  <div class="sb lt" style="background:linear-gradient(135deg,var(--g),var(--g2));"><span>9:45</span><span>●●●</span></div>
+  <div class="bkh"><button class="back" onclick="go('matching')">← Back</button><div class="bkt">Confirm Booking</div><div class="bks">⚡ Powered by Freedom AI · Payment protected by Escrow ✓</div></div>
+  <div class="bkb">
+    <div class="sc">
+      <div class="sct">Booking Summary</div>
+      <div class="sr"><div class="sk">Provider</div><div class="sv">Aminu Okonkwo ⭐ 4.9</div></div>
+      <div class="sr"><div class="sk">Service</div><div class="sv" id="bookingService">Plumbing — Drain Repair</div></div>
+      <div class="sr"><div class="sk">Date & Time</div><div class="sv">Tue, Apr 1 · 2:00 PM</div></div>
+      <div class="sr"><div class="sk">Location</div><div class="sv">14 Bode Thomas, Surulere</div></div>
+      <div class="sr"><div class="sk">Agreed Price</div><div class="sv g">₦ 7,500</div></div>
+      <div class="sr"><div class="sk">Freedom Fee (5%)</div><div class="sv">₦ 375</div></div>
+      <div class="sr"><div class="sk">Total</div><div class="sv" style="font-family:'Syne',sans-serif;font-size:14px;font-weight:800;">₦ 7,875</div></div>
+    </div>
+    <div class="pb2"><div><div class="pl">Held in Escrow</div><div class="pa">₦ 7,875</div><div class="pn">Released to Aminu only after you confirm completion</div></div><div class="eb"><div class="el">ESCROW</div><div class="ev2">🔒 Safe</div></div></div>
+    <div class="policy-box">
+      <div class="sct" style="margin-bottom:8px;">Policies & Protection</div>
+      <div class="policy-row"><div class="policy-icon">✅</div><div class="policy-text"><div class="policy-title">Free Cancellation</div>Cancel up to 2 hours before at no charge.</div></div>
+      <div class="policy-row"><div class="policy-icon">⚠️</div><div class="policy-text"><div class="policy-title">Late Cancellation</div>Within 2 hours: 20% of booking fee charged.</div></div>
+      <div class="policy-row"><div class="policy-icon">🛡️</div><div class="policy-text"><div class="policy-title">Dispute Resolution</div>Raise a dispute within 24hrs. Freedom AI mediates within 48hrs.</div></div>
+      <div class="policy-row"><div class="policy-icon">💬</div><div class="policy-text"><div class="policy-title">WhatsApp Confirmation</div>Both you and Aminu receive booking details on WhatsApp instantly.</div></div>
+    </div>
+  </div>
+  <div class="bkf">
+    <button class="ct2" style="background:var(--gold);color:var(--earth);margin-bottom:7px;" onclick="confirmBook()">✅ Confirm & Pay ₦7,875</button>
+    <button class="ct2" style="background:var(--g100);color:var(--earth);" onclick="go('matching')">← Change Provider</button>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="nico">🏠</div><div class="nlbl">Home</div></div>
+    <div class="ni" onclick="go('matching')"><div class="nico">📍</div><div class="nlbl">Map</div></div>
+    <div class="ni" onclick="go('services-screen')"><div class="nico">🛠️</div><div class="nlbl">Services</div></div>
+    <div class="ni on"><div class="nico">📋</div><div class="nlbl">Bookings</div><div class="nd2"></div></div>
+    <div class="ni" onclick="go('wscreen')"><div class="nico">💰</div><div class="nlbl">Wallet</div></div>
+    <div class="ni" onclick="go('lb')"><div class="nico">🏆</div><div class="nlbl">Leaders</div></div>
+  </div>
+</div>
+
+<!-- PROVIDER DASHBOARD -->
+<div class="screen" id="provider">
+  <div class="sb" style="background:var(--earth);color:rgba(255,255,255,.65);"><span>9:41</span><span>●●●</span></div>
+  <div class="pvh">
+    <div class="mode-tog"><div class="mta" onclick="go('home')">👤 Requester</div><div class="mta on">🛠️ Provider Mode</div></div>
+    <div class="on-tog"><div><div class="otl">🟢 Online & Available</div><div class="ots">Surulere · Jobs within 3km · 2 skills active</div></div><div class="ts"><div class="tk"></div></div></div>
+    <div class="earn-row">
+      <div class="ec"><div class="eev">₦47,200</div><div class="eel">This Month</div></div>
+      <div class="ec"><div class="eev">23</div><div class="eel">Jobs Done</div></div>
+      <div class="ec"><div class="eev">4.9⭐</div><div class="eel">Rating</div></div>
+      <div class="ec"><div class="eev">#4</div><div class="eel">Leaderboard</div></div>
+    </div>
+  </div>
+  <div class="pvb">
+    <div class="earn-chart">
+      <div class="ec-title">This Week's Earnings</div>
+      <div class="ec-bars"><div class="ec-bar" style="height:35%"></div><div class="ec-bar" style="height:55%"></div><div class="ec-bar" style="height:42%"></div><div class="ec-bar" style="height:70%"></div><div class="ec-bar" style="height:60%"></div><div class="ec-bar on" style="height:85%"></div><div class="ec-bar" style="height:20%;opacity:.15;"></div></div>
+      <div class="ec-days"><div class="ec-day">Mon</div><div class="ec-day">Tue</div><div class="ec-day">Wed</div><div class="ec-day">Thu</div><div class="ec-day">Fri</div><div class="ec-day" style="color:var(--g);font-weight:700;">Sat</div><div class="ec-day">Sun</div></div>
+    </div>
+    <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--earth);margin-bottom:7px;">Set Your Availability</div>
+    <div class="avail-row" style="margin-bottom:10px;">
+      <div class="avail-slot"><div class="avail-day">Mon</div><div class="avail-dot on">✓</div></div>
+      <div class="avail-slot"><div class="avail-day">Tue</div><div class="avail-dot on">✓</div></div>
+      <div class="avail-slot"><div class="avail-day">Wed</div><div class="avail-dot busy">✗</div></div>
+      <div class="avail-slot"><div class="avail-day">Thu</div><div class="avail-dot on">✓</div></div>
+      <div class="avail-slot"><div class="avail-day">Fri</div><div class="avail-dot on">✓</div></div>
+      <div class="avail-slot"><div class="avail-day">Sat</div><div class="avail-dot on">✓</div></div>
+      <div class="avail-slot"><div class="avail-day">Sun</div><div class="avail-dot" onclick="this.classList.toggle('on')">–</div></div>
+    </div>
+    <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--earth);margin-bottom:8px;">Incoming Requests <span style="background:var(--red);color:white;font-size:9px;padding:2px 6px;border-radius:100px;margin-left:4px;">3 New</span></div>
+    <div class="jc"><div class="jt"><div><div class="jty">🔧 Drain Repair</div><div class="jrq">Chidi Okafor · ⭐ 4.8 requester</div></div><div class="jp">₦ 7,500</div></div><div class="jm"><div class="jch">📍 0.8km</div><div class="jch">📅 Tue · 2PM</div><div class="jch">⏱️ ~1-2hrs</div></div><div class="ja"><button class="ac" onclick="go('home')">✅ Accept</button><button class="dc">Decline</button></div></div>
+    <div class="jc"><div class="jt"><div><div class="jty">⚡ Electrical Fault</div><div class="jrq">Ngozi Eze · ⭐ 5.0 requester</div></div><div class="jp">₦ 12,000</div></div><div class="jm"><div class="jch">📍 1.2km</div><div class="jch">📅 Wed · 10AM</div><div class="jch">⏱️ ~3hrs</div></div><div class="ja"><button class="ac" onclick="go('home')">✅ Accept</button><button class="dc">Decline</button></div></div>
+    <div style="text-align:center;padding:8px 0;font-size:10px;color:var(--gray);">🏆 Ranked <strong style="color:var(--g)">#4 Plumber</strong> in Surulere · <span style="color:var(--g);cursor:pointer;font-weight:600;" onclick="go('lb')">Leaderboard →</span></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="nico">🏠</div><div class="nlbl">Home</div></div>
+    <div class="ni" onclick="go('matching')"><div class="nico">📍</div><div class="nlbl">Map</div></div>
+    <div class="ni" onclick="go('services-screen')"><div class="nico">🛠️</div><div class="nlbl">Services</div></div>
+    <div class="ni on"><div class="nico">📋</div><div class="nlbl">My Jobs</div><div class="nd2"></div></div>
+    <div class="ni" onclick="go('wscreen')"><div class="nico">💰</div><div class="nlbl">Wallet</div></div>
+    <div class="ni" onclick="go('lb')"><div class="nico">🏆</div><div class="nlbl">Leaders</div></div>
+  </div>
+</div>
+
+<!-- WALLET -->
+<div class="screen" id="wscreen">
+  <div class="sb" style="color:rgba(255,255,255,.65);background:linear-gradient(135deg,#0D1B2A,#1A2F44);"><span>9:41</span><span>●●●</span></div>
+  <div class="wh">
+    <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:white;position:relative;">Freedom Wallet <span style="font-size:10px;color:rgba(255,255,255,.4);font-weight:400;">· Dignity Financial</span></div>
+    <div class="wc">
+      <div class="wcl">Total Balance</div>
+      <div class="wca">₦ 24,750</div>
+      <div class="wcg"><div class="gb">▲ +1.26% this month</div><div class="gl">Your wallet is growing</div></div>
+    </div>
+    <div class="bonus-box">
+      <div><div class="bonus-label">🎁 Your Bonus This Month</div><div class="bonus-sub">Earned automatically on your balance</div></div>
+      <div style="text-align:right;"><div class="bonus-amount">+₦312</div><div class="bonus-sub">Added to wallet</div></div>
+    </div>
+    <div class="w-acts">
+      <div class="wab"><div class="wai">➕</div><div class="wal2">Add</div></div>
+      <div class="wab"><div class="wai">↗️</div><div class="wal2">Withdraw</div></div>
+      <div class="wab"><div class="wai">🎁</div><div class="wal2">Bonus</div></div>
+      <div class="wab"><div class="wai">📤</div><div class="wal2">Send</div></div>
+    </div>
+  </div>
+  <div class="wb">
+    <div class="mm-card">
+      <div class="mmh"><div class="mmt">Your Bonus Growth</div><div class="mmb">🟢 Guaranteed</div></div>
+      <div class="gc"><div class="bar" style="height:30%"></div><div class="bar" style="height:44%"></div><div class="bar" style="height:38%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:50%"></div><div class="bar" style="height:65%"></div><div class="bar" style="height:60%"></div><div class="bar on" style="height:80%"></div></div>
+      <div class="mm-stats">
+        <div class="mm-stat"><div class="mm-val">₦312</div><div class="mm-lbl2">This Month</div></div>
+        <div class="mm-stat"><div class="mm-val">₦2,847</div><div class="mm-lbl2">Total Earned</div></div>
+        <div class="mm-stat"><div class="mm-val">0 Risk</div><div class="mm-lbl2">Guaranteed</div></div>
+      </div>
+      <div class="mmn">Partner: First Bank Nigeria · CBN Regulated · Dignity Financial · Funds stay in Nigeria</div>
+    </div>
+    <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--earth);margin-bottom:8px;">Recent Transactions</div>
+    <div class="tx"><div class="txi inc">💰</div><div class="txi2"><h4>Plumbing Job Payment</h4><p>Ngozi Eze · Mar 27</p></div><div class="txa plus">+₦6,750</div></div>
+    <div class="tx"><div class="txi grw">🎁</div><div class="txi2"><h4>Wallet Bonus</h4><p>Monthly · Dignity Financial · Mar 26</p></div><div class="txa gold">+₦312</div></div>
+    <div class="tx"><div class="txi exp">🔧</div><div class="txi2"><h4>Electrician Booked</h4><p>Babatunde B. · Mar 25</p></div><div class="txa minus">−₦4,200</div></div>
+    <div class="tx"><div class="txi inc">💰</div><div class="txi2"><h4>Batch Payment (3 jobs)</h4><p>Settlement · Mar 24</p></div><div class="txa plus">+₦18,500</div></div>
+    <div class="tx"><div class="txi grw">🎁</div><div class="txi2"><h4>Wallet Bonus</h4><p>Monthly · Feb 26</p></div><div class="txa gold">+₦289</div></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="nico">🏠</div><div class="nlbl">Home</div></div>
+    <div class="ni" onclick="go('matching')"><div class="nico">📍</div><div class="nlbl">Map</div></div>
+    <div class="ni" onclick="go('services-screen')"><div class="nico">🛠️</div><div class="nlbl">Services</div></div>
+    <div class="ni" onclick="go('booking')"><div class="nico">📋</div><div class="nlbl">Bookings</div></div>
+    <div class="ni on"><div class="nico">💰</div><div class="nlbl">Wallet</div><div class="nd2"></div></div>
+    <div class="ni" onclick="go('lb')"><div class="nico">🏆</div><div class="nlbl">Leaders</div></div>
+  </div>
+</div>
+
+<!-- LEADERBOARD -->
+<div class="screen" id="lb">
+  <div class="sb" style="background:var(--earth);color:rgba(255,255,255,.6);"><span>9:41</span><span>●●●</span></div>
+  <div class="lbh">
+    <div class="lbt">🏆 Leaderboard</div>
+    <div class="lbsub">Lagos · March 2026</div>
+    <div class="lb-toggle">
+      <div class="lb-tab on" id="lbProvTab" onclick="setLbMode('prov')">🛠️ Providers</div>
+      <div class="lb-tab" id="lbReqTab" onclick="setLbMode('req')">🏠 Requesters</div>
+    </div>
+    <div class="podium" id="podium">
+      <div class="pi"><div class="pav p2">BB</div><div class="pn2">Babatunde</div><div class="psc">1,240 pts</div><div class="pbl b2">2</div></div>
+      <div class="pi"><div style="font-size:13px;">👑</div><div class="pav p1">AO</div><div class="pn2">Aminu</div><div class="psc">2,100 pts</div><div class="pbl b1">1</div></div>
+      <div class="pi"><div class="pav p3">TK</div><div class="pn2">Taiwo</div><div class="psc">1,010 pts</div><div class="pbl b3">3</div></div>
+    </div>
+  </div>
+  <div class="lbb">
+    <div class="chips" style="margin-bottom:9px;" id="lbFilters">
+      <div class="chip on" onclick="togLang(this)">All</div>
+      <div class="chip" onclick="togLang(this)">Plumbing</div>
+      <div class="chip" onclick="togLang(this)">Barber</div>
+      <div class="chip" onclick="togLang(this)">Multi-Skill</div>
+    </div>
+    <div id="lbProvList">
+      <div class="li"><div class="lr" style="color:var(--gold);">1</div><div class="la">AO</div><div class="li2"><h4>Aminu Okonkwo</h4><p>🔧 ⚡ · Surulere · 🏅 Assoc.</p></div><div class="li3"><div class="li4">2,100</div><div class="li5">127 jobs · ⭐4.9</div></div></div>
+      <div class="li"><div class="lr" style="color:#888;">2</div><div class="la" style="background:var(--earth);">BB</div><div class="li2"><h4>Babatunde Bello</h4><p>🔧 🏗️ · Victoria Island</p></div><div class="li3"><div class="li4">1,240</div><div class="li5">89 jobs · ⭐4.7</div></div></div>
+      <div class="li"><div class="lr" style="color:#C8823A;">3</div><div class="la" style="background:var(--gold);color:var(--earth);">TK</div><div class="li2"><h4>Taiwo Kemi<span class="ms-skill-tag">3 Skills</span></h4><p>💇 📸 💄 · Yaba</p></div><div class="li3"><div class="li4">1,010</div><div class="li5">61 jobs · ⭐4.7</div></div></div>
+      <div class="li" style="border:2px solid var(--gold);"><div class="lr">4</div><div class="la" style="background:var(--g);">CO</div><div class="li2"><h4>Chidi Okafor<span class="yt">YOU</span></h4><p>🔧 ⚡ · Surulere</p></div><div class="li3"><div class="li4">910</div><div class="li5">23 jobs · ⭐4.9</div></div></div>
+      <div class="li"><div class="lr">5</div><div class="la" style="background:#C8823A;">FK</div><div class="li2"><h4>Fatima Kamara</h4><p>💄 ✂️ · Ikeja</p></div><div class="li3"><div class="li4">780</div><div class="li5">52 jobs · ⭐4.8</div></div></div>
+    </div>
+    <div id="lbReqList" style="display:none;">
+      <div style="font-size:10px;color:var(--gray);background:var(--g100);padding:8px 12px;border-radius:10px;margin-bottom:10px;">🏠 Requester ranking is based on bookings made, ratings given, and loyalty to the platform.</div>
+      <div class="li"><div class="lr" style="color:var(--gold);">1</div><div class="la" style="background:var(--blue);">NG</div><div class="li2"><h4>Ngozi Eze</h4><p>Top Requester · Lekki</p></div><div class="li3"><div class="li4">1,850</div><div class="li5">84 bookings · ⭐5.0</div></div></div>
+      <div class="li"><div class="lr" style="color:#888;">2</div><div class="la" style="background:var(--purple);">KA</div><div class="li2"><h4>Kemi Adeyemi</h4><p>Top Requester · VI</p></div><div class="li3"><div class="li4">1,420</div><div class="li5">67 bookings · ⭐4.9</div></div></div>
+      <div class="li"><div class="lr" style="color:#C8823A;">3</div><div class="la" style="background:#C8823A;">SO</div><div class="li2"><h4>Seun Obi</h4><p>Top Requester · Yaba</p></div><div class="li3"><div class="li4">980</div><div class="li5">51 bookings · ⭐4.8</div></div></div>
+      <div class="li" style="border:2px solid var(--gold);"><div class="lr">7</div><div class="la" style="background:var(--g);">CO</div><div class="li2"><h4>Chidi Okafor<span class="yt">YOU</span></h4><p>Requester · Surulere</p></div><div class="li3"><div class="li4">540</div><div class="li5">28 bookings · ⭐4.8</div></div></div>
+    </div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="nico">🏠</div><div class="nlbl">Home</div></div>
+    <div class="ni" onclick="go('matching')"><div class="nico">📍</div><div class="nlbl">Map</div></div>
+    <div class="ni" onclick="go('services-screen')"><div class="nico">🛠️</div><div class="nlbl">Services</div></div>
+    <div class="ni" onclick="go('provider')"><div class="nico">📋</div><div class="nlbl">My Jobs</div></div>
+    <div class="ni" onclick="go('wscreen')"><div class="nico">💰</div><div class="nlbl">Wallet</div></div>
+    <div class="ni on"><div class="nico">🏆</div><div class="nlbl">Leaders</div><div class="nd2"></div></div>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div class="screen" id="notifs">
+  <div class="sb lt" style="background:var(--g);"><span>9:41</span><span>●●●</span></div>
+  <div class="nf-head"><button class="back" onclick="go('home')">← Back</button><div class="nf-title">Notifications</div><div class="nf-sub">3 unread · Tap to act</div></div>
+  <div class="nf-body">
+    <div class="nf-section-label">Today</div>
+    <div class="nf-item unread geo"><div class="ni-icon">📍</div><div><div class="ni-title">You're near Taiwo (your barber)!</div><div class="ni-body">You just entered Yaba. Taiwo is 0.4km away and available right now.</div><div class="ni-time">9 minutes ago · Geofence trigger</div></div></div>
+    <div class="nf-item unread"><div class="ni-icon">✅</div><div><div class="ni-title">Job Accepted — Aminu confirmed!</div><div class="ni-body">Aminu has accepted your plumbing request for Tue Apr 1 at 2PM. ₦7,875 held in escrow.</div><div class="ni-time">32 minutes ago</div></div></div>
+    <div class="nf-item unread gold-n"><div class="ni-icon">🎁</div><div><div class="ni-title">Your Wallet Bonus landed!</div><div class="ni-body">+₦312 added to your Freedom Wallet. Your balance is now ₦24,750.</div><div class="ni-time">7:00 AM · Dignity Financial</div></div></div>
+    <div class="nf-section-label" style="margin-top:8px;">Yesterday</div>
+    <div class="nf-item"><div class="ni-icon">⭐</div><div><div class="ni-title">Rate Babatunde's electrical work</div><div class="ni-body">Your rating keeps Freedom's community trusted. Takes 10 seconds.</div><div class="ni-time">Yesterday, 6:14 PM</div></div></div>
+    <div class="nf-item"><div class="ni-icon">🎯</div><div><div class="ni-title">3 weeks — time for a haircut?</div><div class="ni-body">Taiwo and 2 others are available near you this weekend.</div><div class="ni-time">Yesterday, 9:00 AM · Smart Reminder</div></div></div>
+    <div class="nf-item"><div class="ni-icon">🏆</div><div><div class="ni-title">You moved up! Now #4 on the Leaderboard</div><div class="ni-body">4 more jobs could move you to #3. Keep going!</div><div class="ni-time">Yesterday, 8:30 AM</div></div></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="nico">🏠</div><div class="nlbl">Home</div></div>
+    <div class="ni" onclick="go('matching')"><div class="nico">📍</div><div class="nlbl">Map</div></div>
+    <div class="ni" onclick="go('services-screen')"><div class="nico">🛠️</div><div class="nlbl">Services</div></div>
+    <div class="ni" onclick="go('booking')"><div class="nico">📋</div><div class="nlbl">Bookings</div></div>
+    <div class="ni" onclick="go('wscreen')"><div class="nico">💰</div><div class="nlbl">Wallet</div></div>
+    <div class="ni" onclick="go('lb')"><div class="nico">🏆</div><div class="nlbl">Leaders</div></div>
+  </div>
+</div>
+
+
+<!-- BOOKING CONFIRMED OVERLAY -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-sheet">
+    <div class="confirm-icon">✅</div>
+    <div class="confirm-title">Booking Confirmed!</div>
+    <div class="confirm-sub">Aminu has been notified · Payment held in escrow 🔒</div>
+    <div class="confirm-summary">
+      <div class="cs-row"><div class="cs-key">Provider</div><div class="cs-val">Aminu Okonkwo ⭐ 4.9</div></div>
+      <div class="cs-row"><div class="cs-key">Service</div><div class="cs-val" id="csService">Plumbing — Drain Repair</div></div>
+      <div class="cs-row"><div class="cs-key">Date & Time</div><div class="cs-val">Tue, Apr 1 · 2:00 PM</div></div>
+      <div class="cs-row"><div class="cs-key">Location</div><div class="cs-val">14 Bode Thomas, Surulere</div></div>
+      <div class="cs-row"><div class="cs-key">Escrow Amount</div><div class="cs-val g">₦ 7,875 🔒</div></div>
+    </div>
+    <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--earth);margin-bottom:8px;">📱 WhatsApp Sent to Both Parties</div>
+    <div class="wa-confirm">
+      <div class="wa-confirm-head">
+        <div class="wa-dot" style="width:28px;height:28px;background:var(--g);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;">F</div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--earth);">Freedom Nigeria</div>
+          <div style="font-size:9px;color:var(--gray);">Official Business Account ✓</div>
+        </div>
+        <div style="margin-left:auto;font-size:9px;color:var(--gray);">Now</div>
+      </div>
+      <div class="wa-bubble">
+        ✅ <b>Booking Confirmed!</b><br><br>
+        Service: Plumbing — Drain Repair<br>
+        Provider: Aminu Okonkwo ⭐ 4.9<br>
+        Date: Tuesday Apr 1 · 2:00 PM<br>
+        Location: 14 Bode Thomas, Surulere<br><br>
+        Payment ₦7,875 held in escrow 🔒<br>
+        Released after you confirm job done.<br><br>
+        Aminu's number: +234 ••• ••• 4521<br><br>
+        <i>Rate your experience after the job to keep Freedom strong 💪</i>
+        <div class="wa-time">✓✓ Delivered</div>
+      </div>
+    </div>
+    <div class="confirm-btns">
+      <button class="cb-primary" onclick="document.getElementById('confirmOverlay').classList.remove('show');go('home');">🏠 Back to Home</button>
+      <button class="cb-secondary" onclick="document.getElementById('confirmOverlay').classList.remove('show');go('notifs');">View All Notifications →</button>
+    </div>
+  </div>
+</div>
+
+</div></div>
+<script>
+// Scale
+function scalePhone(){const p=document.getElementById('phone');const s=Math.min((window.innerWidth-32)/375,(window.innerHeight-32)/720,1);p.style.transform=`scale(${s})`;}
+scalePhone();window.addEventListener('resize',scalePhone);
+
+// Navigate
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const t=document.getElementById(id);if(t)t.classList.add('active');dimNotif();}
+
+// Role
+let selectedRole='both';
+function selRole(c,role){document.querySelectorAll('.rc').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');selectedRole=role;}
+function handleOnboardContinue(){if(selectedRole==='prov')go('prov-onboard');else go('home');}
+
+// Languages — multi-select
+function togLang(c){c.classList.toggle('on');}
+function selectAll(){const chips=document.querySelectorAll('#langChips .chip');const allOn=[...chips].every(c=>c.classList.contains('on'));chips.forEach(c=>allOn?c.classList.remove('on'):c.classList.add('on'));document.getElementById('saBtn').textContent=allOn?'Select All':'Deselect All';}
+
+// Countries — single select
+function selCountry(el){document.querySelectorAll('#countryChips .cc').forEach(c=>{c.classList.remove('on');});el.classList.add('on');}
+
+// Home mode switch
+function setMode(mode){document.getElementById('reqBtn').classList.toggle('active',mode==='req');document.getElementById('provBtn').classList.toggle('active',mode==='prov');if(mode==='prov')setTimeout(()=>go('provider'),180);}
+
+// Book service — sets map request text
+let currentService='Plumbing';
+function bookService(svc){currentService=svc;const emojis={Plumbing:'🔧',Electrical:'⚡',Barber:'💇',Cleaning:'🧹',Photography:'📸',Tailoring:'✂️',Makeup:'💄',Mechanic:'🚗',Hairdresser:'💈',Stylist:'👗',Tutoring:'🎓',Painting:'🎨',Carpentry:'🪵',Tiling:'🟦','AC Repair':'❄️','Generator Repair':'⚙️','Pest Control':'🦟',Laundry:'👕','Moving & Packing':'📦','Security Install':'🔒','Nail Technician':'💅',Massage:'💆','Personal Trainer':'🏋️',Braiding:'🧖','Eyebrow Threading':'✨',Welding:'🔥','Phone Repair':'📱','Appliance Repair':'🔌',Roofing:'🏠',Borehole:'💧',Videography:'🎥',DJ:'🎧','Event Planning':'🎉',Catering:'🍽️',Baker:'🎂','Music Lessons':'🎵','Shoe Repair':'👟',Delivery:'🛵',Babysitting:'👶',Gardening:'🌿','Graphic Design':'🎨'};const em=emojis[svc]||'🛠️';document.getElementById('mapRequestText').textContent=`${em} ${svc} — Tuesday 2PM · Surulere, Lagos`;document.getElementById('bookingService').textContent=`${svc}`;go('matching');}
+
+// Map proximity zoom
+let isWide=false;
+function setProx(mode){
+  isWide=mode==='wide';
+  document.getElementById('nearBtn').classList.toggle('on',!isWide);
+  document.getElementById('wideBtn').classList.toggle('on',isWide);
+  if(isWide){
+    // Zoom out — expand rings, shift pins outward, show extra pins
+    document.getElementById('ring1').style.cssText='left:188px;top:310px;width:100px;height:100px;';
+    document.getElementById('ring2').style.cssText='left:188px;top:310px;width:180px;height:180px;';
+    document.getElementById('ring3').style.cssText='left:188px;top:310px;width:260px;height:260px;';
+    document.getElementById('youPin').style.cssText='left:188px;top:310px;';
+    document.getElementById('pin1').style.cssText='left:130px;top:230px;transform:translate(-50%,-100%) scale(.9);';
+    document.getElementById('pin2').style.cssText='left:258px;top:218px;transform:translate(-50%,-100%) scale(.9);';
+    document.getElementById('pin3').style.cssText='left:92px;top:255px;transform:translate(-50%,-100%) scale(.9);';
+    document.getElementById('pin4').style.cssText='left:275px;top:260px;transform:translate(-50%,-100%) scale(.9);';
+    document.getElementById('pin5').style.cssText='left:58px;top:180px;opacity:1;pointer-events:all;transform:translate(-50%,-100%) scale(.85);';
+    document.getElementById('pin6').style.cssText='left:320px;top:160px;opacity:1;pointer-events:all;transform:translate(-50%,-100%) scale(.85);';
+    document.getElementById('providerCount').textContent='6 Providers Found (Wider Area)';
+    document.getElementById('mapAiText').textContent='Expanded search — 6 providers found up to 5km';
+  }else{
+    // Zoom in — tighter
+    document.getElementById('ring1').style.cssText='left:188px;top:310px;width:74px;height:74px;';
+    document.getElementById('ring2').style.cssText='left:188px;top:310px;width:128px;height:128px;';
+    document.getElementById('ring3').style.cssText='left:188px;top:310px;width:190px;height:190px;';
+    document.getElementById('pin1').style.cssText='left:144px;top:252px;';
+    document.getElementById('pin2').style.cssText='left:234px;top:238px;';
+    document.getElementById('pin3').style.cssText='left:106px;top:272px;';
+    document.getElementById('pin4').style.cssText='left:252px;top:280px;';
+    document.getElementById('pin5').style.cssText='left:58px;top:180px;opacity:0;pointer-events:none;';
+    document.getElementById('pin6').style.cssText='left:320px;top:160px;opacity:0;pointer-events:none;';
+    document.getElementById('providerCount').textContent='4 Providers Nearby';
+    document.getElementById('mapAiText').textContent='Freedom AI matched 4 providers near you · Tap any pin';
+  }
+}
+
+// Provider detail popup
+function openDetail(i,n,s,r,j,d,c,skills,assoc,verify){
+  document.getElementById('pdAva').textContent=i;document.getElementById('pdAva').style.background=c;
+  document.getElementById('pdName').textContent=n;document.getElementById('pdSkills').textContent=s;
+  document.getElementById('pdRating').textContent=r+'⭐';document.getElementById('pdJobs').textContent=j;
+  document.getElementById('pdDist').textContent=d;document.getElementById('pdVerify').textContent=verify||'✅';
+  const te=document.getElementById('pdSkillTags');te.innerHTML='';
+  if(skills&&skills.length>1)skills.forEach(sk=>{const t=document.createElement('div');t.className='ms-tag';t.textContent=sk;te.appendChild(t);});
+  const ab=document.getElementById('pdAssoc');const an=document.getElementById('pdAssocName');
+  if(assoc){ab.style.display='flex';an.textContent=assoc;}else{ab.style.display='none';}
+  document.getElementById('pdetail').classList.add('show');
+}
+function closeDetail(e){if(!e||e.target===document.getElementById('pdetail'))document.getElementById('pdetail').classList.remove('show');}
+
+// Voice
+let vA=false;
+function activateVoice(){
+  vA=!vA;
+  const p=document.getElementById('vp'),v=document.getElementById('vat'),m=document.getElementById('micBtn');
+  if(vA){p.style.display='none';v.style.display='block';m.textContent='⏹️';m.style.background='var(--red)';
+    setTimeout(()=>{v.textContent='"Book me a plumber for Tuesday 2PM in Surulere"';v.style.fontStyle='normal';v.style.color='var(--earth)';
+      setTimeout(()=>{bookService('Plumbing');vA=false;p.style.display='block';v.style.display='none';m.textContent='🎙️';m.style.background='var(--g)';v.textContent='Listening... speak now';},1400);},1400);
+  }else{p.style.display='block';v.style.display='none';m.textContent='🎙️';m.style.background='var(--g)';}
+}
+
+// Push
+function showPush(id){const p=document.getElementById(id);if(p){p.classList.add('show');setTimeout(()=>p.classList.remove('show'),5500);}}
+function dimNotif(){document.querySelectorAll('.push').forEach(p=>p.classList.remove('show'));}
+
+// Booking confirm — proper in-app overlay
+function confirmBook(){document.getElementById('confirmOverlay').classList.add('show');}
+
+// Leaderboard toggle
+function setLbMode(mode){
+  document.getElementById('lbProvTab').classList.toggle('on',mode==='prov');
+  document.getElementById('lbReqTab').classList.toggle('on',mode==='req');
+  document.getElementById('lbProvList').style.display=mode==='prov'?'block':'none';
+  document.getElementById('lbReqList').style.display=mode==='req'?'block':'none';
+  const pod=document.getElementById('podium');
+  if(mode==='req'){pod.innerHTML='<div class="pi"><div class="pav p2">KA</div><div class="pn2">Kemi A.</div><div class="psc">1,420 pts</div><div class="pbl b2">2</div></div><div class="pi"><div style="font-size:13px;">👑</div><div class="pav p1">NG</div><div class="pn2">Ngozi E.</div><div class="psc">1,850 pts</div><div class="pbl b1">1</div></div><div class="pi"><div class="pav p3">SO</div><div class="pn2">Seun O.</div><div class="psc">980 pts</div><div class="pbl b3">3</div></div>';}
+  else{pod.innerHTML='<div class="pi"><div class="pav p2">BB</div><div class="pn2">Babatunde</div><div class="psc">1,240 pts</div><div class="pbl b2">2</div></div><div class="pi"><div style="font-size:13px;">👑</div><div class="pav p1">AO</div><div class="pn2">Aminu</div><div class="psc">2,100 pts</div><div class="pbl b1">1</div></div><div class="pi"><div class="pav p3">TK</div><div class="pn2">Taiwo</div><div class="psc">1,010 pts</div><div class="pbl b3">3</div></div>';}
+}
+
+// Services search filter
+function filterServices(q){
+  const items=document.querySelectorAll('.svc-item');
+  const labels=document.querySelectorAll('.svc-cat-label');
+  q=q.toLowerCase();
+  items.forEach(item=>{const name=item.querySelector('.svc-name').textContent.toLowerCase();item.style.display=(!q||name.includes(q))?'block':'none';});
+  labels.forEach(l=>{l.style.display=q?'none':'block';});
+}
+
+// Auto push
+setTimeout(()=>{if(document.getElementById('home').classList.contains('active'))showPush('push-book');},2500);
+setTimeout(()=>{if(document.getElementById('home').classList.contains('active'))showPush('push-geo');},8000);
+</script>
+</body>
+</html>
